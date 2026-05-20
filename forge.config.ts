@@ -10,6 +10,7 @@ const config: ForgeConfig = {
     executableName: "puck",
     asar: false,
     prune: true,
+    appVersion: "v0.0.1-phase-260520",
     appBundleId: "xyz.gsxhnd.puck",
     appCopyright: `Copyright © ${new Date().getFullYear()} Puck contributors`,
     appCategoryType: "public.app-category.developer-tools",

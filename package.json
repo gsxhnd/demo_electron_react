@@ -1,6 +1,6 @@
 {
   "name": "puck",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "Puck — multi-platform SSH & SFTP client (Electron + React). Docker & Kubernetes before WebDAV; WebDAV and S3-compatible storage planned.",
   "author": "Puck contributors",
   "license": "MIT",
