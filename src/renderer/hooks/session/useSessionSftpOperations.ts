@@ -193,10 +193,10 @@ export function useSessionSftpOperations(
       if (entry.isDirectory) return;
       const s = getState();
       const remotePath = joinRemote(s.cwd, entry.name);
-      const local = await window.api.saveFile(entry.name);
+      const local = await window.api.dialogs.saveFile(entry.name);
       if (!local) return;
       try {
-        await window.api.sftpDownloadToLocal(cid, remotePath, local);
+        await window.api.sftp.downloadToLocal(cid, remotePath, local);
         addToast(t("session.downloaded"), "success");
       } catch (e: unknown) {
         addToast(
