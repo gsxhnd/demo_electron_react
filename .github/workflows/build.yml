@@ -31,6 +31,7 @@ jobs:
             libatspi2.0-dev libdrm-dev libgbm-dev libxkbcommon-dev \
             libxcomposite-dev libxdamage-dev libxrandr-dev libxshmfence-dev
 
+      - run: npm i
       - run: npm run typecheck
 
       - name: Package
