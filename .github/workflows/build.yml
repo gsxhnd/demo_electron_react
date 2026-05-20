@@ -3,8 +3,8 @@ name: Build
 on:
   push:
     branches: [main]
-  release:
-    types: [published]
+    tags:
+      - "v*alpha*"
 
 jobs:
   build:
@@ -32,6 +32,7 @@ jobs:
             libxcomposite-dev libxdamage-dev libxrandr-dev libxshmfence-dev
 
       - run: npm run typecheck
+
       - name: Package
         run: npm run make
 
