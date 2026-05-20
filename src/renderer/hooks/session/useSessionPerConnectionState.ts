@@ -7,7 +7,7 @@ let transferIdCounter = 0;
 
 export function useSessionPerConnectionState(cid: string) {
   const { addToast } = useAppStore(
-    useShallow((s) => ({ addToast: s.addToast }))
+    useShallow((s) => ({ addToast: s.addToast })),
   );
 
   const stateMapRef = useRef<Map<string, SessionUIState>>(new Map());
@@ -35,7 +35,7 @@ export function useSessionPerConnectionState(cid: string) {
       const s = stateMapRef.current.get(payload.connectionId);
       if (!s) return;
       const existing = s.transfers.find(
-        (t) => t.path === payload.remotePath && !t.done
+        (t) => t.path === payload.remotePath && !t.done,
       );
       if (existing) {
         existing.bytes = payload.bytes;
@@ -60,7 +60,7 @@ export function useSessionPerConnectionState(cid: string) {
       }
       if (payload.done) {
         const tId = s.transfers.find(
-          (t) => t.path === payload.remotePath && t.done
+          (t) => t.path === payload.remotePath && t.done,
         )?.id;
         if (tId) {
           setTimeout(() => {

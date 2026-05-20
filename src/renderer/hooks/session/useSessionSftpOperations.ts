@@ -11,11 +11,11 @@ export function useSessionSftpOperations(
   cid: string,
   getState: () => SessionUIState,
   rerender: () => void,
-  refreshDir: () => Promise<void>
+  refreshDir: () => Promise<void>,
 ) {
   const { t } = useTranslation();
   const { addToast } = useAppStore(
-    useShallow((s) => ({ addToast: s.addToast }))
+    useShallow((s) => ({ addToast: s.addToast })),
   );
 
   const openFile = useCallback(
@@ -30,7 +30,7 @@ export function useSessionSftpOperations(
         const WARN_SIZE = 1024 * 1024;
         if (stat && stat.size > WARN_SIZE) {
           const ok = window.confirm(
-            `File is ${formatSize(stat.size)}. Open in editor? Large files may be slow.`
+            `File is ${formatSize(stat.size)}. Open in editor? Large files may be slow.`,
           );
           if (!ok) return;
         }
@@ -42,11 +42,11 @@ export function useSessionSftpOperations(
       } catch (e: unknown) {
         addToast(
           e instanceof Error ? e.message : t("editor.openFileFailed"),
-          "error"
+          "error",
         );
       }
     },
-    [cid, getState, rerender, addToast, t]
+    [cid, getState, rerender, addToast, t],
   );
 
   const navigateTo = useCallback(
@@ -56,24 +56,24 @@ export function useSessionSftpOperations(
       s.editor = null;
       rerender();
     },
-    [getState, rerender]
+    [getState, rerender],
   );
 
   const handleNewFolder = useCallback(
     (
       setNewFolderValue: (v: string) => void,
-      setNewFolderPrompt: (v: boolean) => void
+      setNewFolderPrompt: (v: boolean) => void,
     ) => {
       setNewFolderValue("");
       setNewFolderPrompt(true);
     },
-    []
+    [],
   );
 
   const submitNewFolder = useCallback(
     async (
       newFolderValue: string,
-      setNewFolderPrompt: (v: boolean) => void
+      setNewFolderPrompt: (v: boolean) => void,
     ) => {
       const name = newFolderValue.trim();
       if (!name) return;
@@ -87,11 +87,11 @@ export function useSessionSftpOperations(
       } catch (e: unknown) {
         addToast(
           e instanceof Error ? e.message : t("session.mkdirFailed"),
-          "error"
+          "error",
         );
       }
     },
-    [cid, getState, addToast, t, refreshDir]
+    [cid, getState, addToast, t, refreshDir],
   );
 
   const handleRename = useCallback(
@@ -100,7 +100,7 @@ export function useSessionSftpOperations(
       const oldPath = joinRemote(s.cwd, entry.name);
       const newName = window.prompt(
         t("session.enterNewName", { name: entry.name }),
-        entry.name
+        entry.name,
       );
       if (!newName || newName.trim() === entry.name) return;
       const newPath = joinRemote(s.cwd, newName.trim());
@@ -112,18 +112,18 @@ export function useSessionSftpOperations(
         } catch (e: unknown) {
           addToast(
             e instanceof Error ? e.message : t("session.renameFailed"),
-            "error"
+            "error",
           );
         }
       })();
     },
-    [cid, getState, addToast, t, refreshDir]
+    [cid, getState, addToast, t, refreshDir],
   );
 
   const handleDelete = useCallback(
     (entry: SftpListEntry) => {
       const confirmed = window.confirm(
-        t("session.confirmDelete", { name: entry.name })
+        t("session.confirmDelete", { name: entry.name }),
       );
       if (!confirmed) return;
       const s = getState();
@@ -140,12 +140,12 @@ export function useSessionSftpOperations(
         } catch (e: unknown) {
           addToast(
             e instanceof Error ? e.message : t("session.deleteFailed"),
-            "error"
+            "error",
           );
         }
       })();
     },
-    [cid, getState, addToast, t, refreshDir]
+    [cid, getState, addToast, t, refreshDir],
   );
 
   const handleProperties = useCallback(
@@ -160,7 +160,7 @@ export function useSessionSftpOperations(
         return null;
       }
     },
-    [cid, getState, addToast]
+    [cid, getState, addToast],
   );
 
   const handleUpload = useCallback(async () => {
@@ -173,7 +173,7 @@ export function useSessionSftpOperations(
       const exists = await window.api.sftpExists(cid, remotePath);
       if (exists) {
         const ok = window.confirm(
-          t("session.overwriteConfirm", { name: base })
+          t("session.overwriteConfirm", { name: base }),
         );
         if (!ok) return;
       }
@@ -183,7 +183,7 @@ export function useSessionSftpOperations(
     } catch (e: unknown) {
       addToast(
         e instanceof Error ? e.message : t("session.uploadFailed"),
-        "error"
+        "error",
       );
     }
   }, [cid, getState, addToast, t, refreshDir]);
@@ -201,11 +201,11 @@ export function useSessionSftpOperations(
       } catch (e: unknown) {
         addToast(
           e instanceof Error ? e.message : t("session.downloadFailed"),
-          "error"
+          "error",
         );
       }
     },
-    [cid, getState, addToast, t]
+    [cid, getState, addToast, t],
   );
 
   return {

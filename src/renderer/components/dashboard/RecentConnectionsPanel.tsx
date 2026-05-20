@@ -22,7 +22,7 @@ interface RecentConnectionsPanelProps {
 
 function findSavedHost(
   hosts: HostProfile[],
-  entry: RecentConnection
+  entry: RecentConnection,
 ): HostProfile | undefined {
   if (entry.hostProfileId) {
     return hosts.find((h) => h.id === entry.hostProfileId);
@@ -31,7 +31,7 @@ function findSavedHost(
     (h) =>
       h.host === entry.host &&
       (h.port || 22) === entry.port &&
-      h.username === entry.username
+      h.username === entry.username,
   );
 }
 

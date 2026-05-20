@@ -45,7 +45,7 @@ export function WorkbenchLayout() {
       setSecondPanelOpen: s.setSecondPanelOpen,
       settings: s.settings,
       updateSettings: s.updateSettings,
-    }))
+    })),
   );
   const showSessionTabs =
     location.pathname !== "/" && location.pathname !== "/connections";
@@ -54,7 +54,7 @@ export function WorkbenchLayout() {
 
   const defaultLayout = useMemo(
     () => loadWorkbenchPanelLayout() ?? DEFAULT_WORKBENCH_LAYOUT,
-    []
+    [],
   );
 
   // Keep primary panel collapse in sync with sidebar visibility. Re-run when the

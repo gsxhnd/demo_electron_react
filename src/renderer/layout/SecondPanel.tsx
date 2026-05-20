@@ -40,7 +40,7 @@ function PropertiesTab() {
     useShallow((s) => ({
       sessions: s.sessions,
       activeSessionId: s.activeSessionId,
-    }))
+    })),
   );
   const active = sessions.find((s) => s.connectionId === activeSessionId);
 

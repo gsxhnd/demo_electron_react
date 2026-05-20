@@ -19,7 +19,7 @@ import styles from "./NotificationPopover.module.scss";
 function formatNotificationTime(
   createdAt: number,
   locale: string,
-  t: (key: string, opts?: { count?: number }) => string
+  t: (key: string, opts?: { count?: number }) => string,
 ): string {
   const diff = Date.now() - createdAt;
   if (diff < 60_000) return t("workbench.notifications.justNow");
@@ -96,17 +96,17 @@ export function NotificationPopover() {
       removeNotification: s.removeNotification,
       clearNotifications: s.clearNotifications,
       markNotificationsRead: s.markNotificationsRead,
-    }))
+    })),
   );
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
-    [notifications]
+    [notifications],
   );
 
   const sorted = useMemo(
     () => [...notifications].sort((a, b) => b.createdAt - a.createdAt),
-    [notifications]
+    [notifications],
   );
 
   const handleOpenChange = (next: boolean) => {

@@ -106,7 +106,7 @@ export function SftpTreeView({
       try {
         const list = (await window.api.sftpReaddir(
           connectionId,
-          dirPath
+          dirPath,
         )) as SftpListEntry[];
         const nodes = list.map((entry) => entryToNode(entry, dirPath));
         setLoadedChildren((prev) => {
@@ -128,7 +128,7 @@ export function SftpTreeView({
         });
       }
     },
-    [connectionId, loadedChildren, loadingPaths]
+    [connectionId, loadedChildren, loadingPaths],
   );
 
   const toggleExpand = useCallback(
@@ -146,7 +146,7 @@ export function SftpTreeView({
         return next;
       });
     },
-    [loadedChildren, loadChildren]
+    [loadedChildren, loadChildren],
   );
 
   const handleRowClick = useCallback(
@@ -157,7 +157,7 @@ export function SftpTreeView({
         onOpenFile(node.path);
       }
     },
-    [onNavigate, onOpenFile]
+    [onNavigate, onOpenFile],
   );
 
   const handleExpanderClick = useCallback(
@@ -165,12 +165,12 @@ export function SftpTreeView({
       e.stopPropagation();
       toggleExpand(dirPath);
     },
-    [toggleExpand]
+    [toggleExpand],
   );
 
   const treeNodes = useMemo(
     () => entries.map((e) => entryToNode(e, cwd)),
-    [entries, cwd]
+    [entries, cwd],
   );
 
   const renderNode = (node: TreeNode, depth: number) => {

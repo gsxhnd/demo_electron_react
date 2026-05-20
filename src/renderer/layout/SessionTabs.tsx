@@ -37,19 +37,19 @@ export function SessionTabs() {
     useShallow((s) => ({
       sessions: s.sessions,
       removeSession: s.removeSession,
-    }))
+    })),
   );
 
   const tabs = useMemo(
     () => buildWorkbenchSessionTabs(sessions, t("nav.localShell")),
-    [sessions, t]
+    [sessions, t],
   );
 
   const closeRemoteSession = async (connectionId: string) => {
     await window.api.sshDisconnect(connectionId);
     removeSession(connectionId);
     const remaining = tabs.filter(
-      (t) => t.id !== connectionId && t.id !== "__puck_local_terminal__"
+      (t) => t.id !== connectionId && t.id !== "__puck_local_terminal__",
     );
     if (location.pathname === `/session/${connectionId}`) {
       if (remaining.length > 0) {
@@ -62,7 +62,7 @@ export function SessionTabs() {
 
   const closeOtherTabs = async (connectionId: string) => {
     const others = tabs.filter(
-      (t) => t.closable && t.connectionId !== connectionId
+      (t) => t.closable && t.connectionId !== connectionId,
     );
     for (const tab of others) {
       await window.api.sshDisconnect(tab.connectionId);

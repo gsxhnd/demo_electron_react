@@ -82,7 +82,7 @@ export function RemoteMonacoEditor({
   const { t } = useTranslation();
   const divRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<MonacoTypes.editor.IStandaloneCodeEditor | null>(
-    null
+    null,
   );
   const [ready, setReady] = useState(false);
 
@@ -104,7 +104,7 @@ export function RemoteMonacoEditor({
     const model = monaco.editor.createModel(
       initialText,
       languageFromPath(remotePath),
-      monaco.Uri.parse(`sftp://${connectionId}${remotePath}`)
+      monaco.Uri.parse(`sftp://${connectionId}${remotePath}`),
     );
     const ed = monaco.editor.create(el, {
       model,
@@ -154,7 +154,7 @@ export function RemoteMonacoEditor({
     } catch (e: unknown) {
       addToast(
         e instanceof Error ? e.message : t("editor.saveFailed"),
-        "error"
+        "error",
       );
     }
   };

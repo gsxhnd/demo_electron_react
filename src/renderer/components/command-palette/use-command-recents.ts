@@ -19,7 +19,7 @@ function readRecents(): string[] {
 function writeRecents(ids: string[]): void {
   sessionStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify(ids.slice(0, MAX_RECENTS))
+    JSON.stringify(ids.slice(0, MAX_RECENTS)),
   );
 }
 
@@ -40,13 +40,13 @@ export function useCommandRecents() {
   const recents = useSyncExternalStore(
     subscribe,
     () => recentsSnapshot,
-    () => recentsSnapshot
+    () => recentsSnapshot,
   );
 
   const recordRecent = useCallback((id: string) => {
     const next = [id, ...readRecents().filter((item) => item !== id)].slice(
       0,
-      MAX_RECENTS
+      MAX_RECENTS,
     );
     writeRecents(next);
     emit();
@@ -57,7 +57,7 @@ export function useCommandRecents() {
       const index = recents.indexOf(id);
       return index === -1 ? -1 : MAX_RECENTS - index;
     },
-    [recents]
+    [recents],
   );
 
   return { recents, recordRecent, recentRank };

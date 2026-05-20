@@ -22,11 +22,11 @@ export function FilesView() {
       sessions: s.sessions,
       settings: s.settings,
       addToast: s.addToast,
-    }))
+    })),
   );
   const active = useMemo(
     () => sessions.find((session) => session.status === "connected"),
-    [sessions]
+    [sessions],
   );
 
   const {
@@ -62,19 +62,19 @@ export function FilesView() {
       try {
         const entries = (await window.api.sftpReaddir(
           connectionId,
-          cwd
+          cwd,
         )) as SftpListEntry[];
         setRemoteEntries(entries);
         setRemoteCwd(cwd);
       } catch (err: unknown) {
         setRemoteError(
-          err instanceof Error ? err.message : t("workbench.loadFailed")
+          err instanceof Error ? err.message : t("workbench.loadFailed"),
         );
       } finally {
         setRemoteLoading(false);
       }
     },
-    [connectionId, remoteCwd, t]
+    [connectionId, remoteCwd, t],
   );
 
   useEffect(() => {
@@ -96,7 +96,7 @@ export function FilesView() {
         setTransfers((prev) => {
           const idx = prev.findIndex(
             (item) =>
-              item.path === payload.remotePath && item.kind === payload.kind
+              item.path === payload.remotePath && item.kind === payload.kind,
           );
           const nextItem = {
             id: idx >= 0 ? prev[idx].id : prev.length + 1,
@@ -114,7 +114,7 @@ export function FilesView() {
           }
           return [...prev, nextItem];
         });
-      }
+      },
     );
 
     return unsubscribe;
@@ -122,7 +122,7 @@ export function FilesView() {
 
   const activeTransfers = useMemo(
     () => transfers.filter((transfer) => !transfer.done),
-    [transfers]
+    [transfers],
   );
 
   const handleNavigateRemote = useCallback(
@@ -130,7 +130,7 @@ export function FilesView() {
       setRemoteEditor(null);
       await refreshRemote(target);
     },
-    [refreshRemote]
+    [refreshRemote],
   );
 
   const handleNavigateUpRemote = useCallback(async () => {
@@ -146,22 +146,22 @@ export function FilesView() {
           .catch(() => null);
         if (stat?.size && stat.size > 1024 * 1024) {
           const ok = window.confirm(
-            `File is ${(stat.size / (1024 * 1024)).toFixed(1)}MB. Open in editor? Large files may be slow.`
+            `File is ${(stat.size / (1024 * 1024)).toFixed(1)}MB. Open in editor? Large files may be slow.`,
           );
           if (!ok) return;
         }
         const text = await window.api.sftpReadFileText(
           connectionId,
-          remotePath
+          remotePath,
         );
         setRemoteEditor({ path: remotePath, text });
       } catch (err: unknown) {
         window.alert(
-          err instanceof Error ? err.message : t("editor.openFileFailed")
+          err instanceof Error ? err.message : t("editor.openFileFailed"),
         );
       }
     },
-    [connectionId, t]
+    [connectionId, t],
   );
 
   const handleRemoteNewFolder = useCallback(async () => {
@@ -174,7 +174,7 @@ export function FilesView() {
       await refreshRemote(remoteCwd);
     } catch (err: unknown) {
       window.alert(
-        err instanceof Error ? err.message : t("session.mkdirFailed")
+        err instanceof Error ? err.message : t("session.mkdirFailed"),
       );
     }
   }, [connectionId, remoteCwd, refreshRemote, t]);
@@ -189,7 +189,7 @@ export function FilesView() {
       const exists = await window.api.sftpExists(connectionId, remotePath);
       if (exists) {
         const ok = window.confirm(
-          t("session.overwriteConfirm", { name: fileName })
+          t("session.overwriteConfirm", { name: fileName }),
         );
         if (!ok) return;
       }
@@ -197,7 +197,7 @@ export function FilesView() {
       await refreshRemote(remoteCwd);
     } catch (err: unknown) {
       window.alert(
-        err instanceof Error ? err.message : t("session.uploadFailed")
+        err instanceof Error ? err.message : t("session.uploadFailed"),
       );
     }
   }, [connectionId, remoteCwd, refreshRemote, t]);
@@ -212,15 +212,15 @@ export function FilesView() {
         await window.api.sftpDownloadToLocal(
           connectionId,
           remotePath,
-          savePath
+          savePath,
         );
       } catch (err: unknown) {
         window.alert(
-          err instanceof Error ? err.message : t("session.downloadFailed")
+          err instanceof Error ? err.message : t("session.downloadFailed"),
         );
       }
     },
-    [connectionId, remoteCwd, t]
+    [connectionId, remoteCwd, t],
   );
 
   const handleRemoteRename = useCallback(
@@ -228,7 +228,7 @@ export function FilesView() {
       if (!connectionId) return;
       const name = window.prompt(
         t("session.enterNewName", { name: entry.name }),
-        entry.name
+        entry.name,
       );
       if (!name || name.trim() === entry.name) return;
       const oldPath = joinRemote(remoteCwd, entry.name);
@@ -238,18 +238,18 @@ export function FilesView() {
         await refreshRemote(remoteCwd);
       } catch (err: unknown) {
         window.alert(
-          err instanceof Error ? err.message : t("session.renameFailed")
+          err instanceof Error ? err.message : t("session.renameFailed"),
         );
       }
     },
-    [connectionId, remoteCwd, refreshRemote, t]
+    [connectionId, remoteCwd, refreshRemote, t],
   );
 
   const handleRemoteDelete = useCallback(
     async (entry: SftpListEntry) => {
       if (!connectionId) return;
       const confirmed = window.confirm(
-        t("session.confirmDelete", { name: entry.name })
+        t("session.confirmDelete", { name: entry.name }),
       );
       if (!confirmed) return;
       const path = joinRemote(remoteCwd, entry.name);
@@ -262,11 +262,11 @@ export function FilesView() {
         await refreshRemote(remoteCwd);
       } catch (err: unknown) {
         window.alert(
-          err instanceof Error ? err.message : t("session.deleteFailed")
+          err instanceof Error ? err.message : t("session.deleteFailed"),
         );
       }
     },
-    [connectionId, remoteCwd, refreshRemote, t]
+    [connectionId, remoteCwd, refreshRemote, t],
   );
 
   const handleRemoteProperties = useCallback(
@@ -276,13 +276,13 @@ export function FilesView() {
       try {
         const detail = await window.api.sftpStat(connectionId, remotePath);
         window.alert(
-          `${detail.name}\n${detail.longname}\nSize: ${detail.size} bytes`
+          `${detail.name}\n${detail.longname}\nSize: ${detail.size} bytes`,
         );
       } catch (err: unknown) {
         window.alert(err instanceof Error ? err.message : "Stat failed");
       }
     },
-    [connectionId, remoteCwd]
+    [connectionId, remoteCwd],
   );
 
   return (

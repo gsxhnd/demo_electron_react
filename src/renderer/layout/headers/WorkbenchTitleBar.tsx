@@ -31,10 +31,10 @@ export function WorkbenchTitleBar() {
       activeSessionId: s.activeSessionId,
       commandPaletteOpen: s.commandPaletteOpen,
       toggleCommandPalette: s.toggleCommandPalette,
-    }))
+    })),
   );
   const activeSession = sessions.find(
-    (s) => s.connectionId === activeSessionId
+    (s) => s.connectionId === activeSessionId,
   );
   const title = activeSession
     ? `${activeSession.username}@${activeSession.host}`

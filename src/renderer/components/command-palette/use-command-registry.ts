@@ -26,7 +26,7 @@ export function useCommandRegistry(onClose: () => void): PaletteCommand[] {
       toggleSecondPanel: s.toggleSecondPanel,
       togglePrimaryPanel: s.togglePrimaryPanel,
       setSettingsOpen: s.setSettingsOpen,
-    }))
+    })),
   );
 
   return useMemo(() => {

@@ -15,7 +15,7 @@ import styles from "./LocalTerminalView.module.scss";
 export function LocalTerminalView() {
   const { t } = useTranslation();
   const { settings, addToast } = useAppStore(
-    useShallow((s) => ({ settings: s.settings, addToast: s.addToast }))
+    useShallow((s) => ({ settings: s.settings, addToast: s.addToast })),
   );
   const term = settings?.terminal;
   /** 递增 key 以在 PTY 退出后强制重新挂载 `XtermPane`，从而再次调用 `ptyLocalCreate`。 */

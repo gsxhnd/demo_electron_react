@@ -29,7 +29,7 @@ function readRecents(): RecentConnection[] {
         item !== null &&
         typeof (item as RecentConnection).id === "string" &&
         typeof (item as RecentConnection).host === "string" &&
-        typeof (item as RecentConnection).connectedAt === "number"
+        typeof (item as RecentConnection).connectedAt === "number",
     );
   } catch {
     return [];
@@ -39,7 +39,7 @@ function readRecents(): RecentConnection[] {
 function writeRecents(entries: RecentConnection[]): void {
   localStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify(entries.slice(0, MAX_RECENTS))
+    JSON.stringify(entries.slice(0, MAX_RECENTS)),
   );
 }
 
@@ -62,7 +62,7 @@ export function useRecentConnections() {
   const recents = useSyncExternalStore(
     subscribe,
     () => recentsSnapshot,
-    () => recentsSnapshot
+    () => recentsSnapshot,
   );
 
   const recordRecent = useCallback((input: RecordRecentInput) => {

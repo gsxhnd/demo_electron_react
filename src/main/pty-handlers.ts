@@ -132,7 +132,7 @@ export function registerPtyHandlers() {
         cols?: number;
         rows?: number;
         shell?: WindowsShell;
-      }
+      },
     ) => {
       const wc = event.sender;
       const sessionId = randomUUID();
@@ -189,7 +189,7 @@ export function registerPtyHandlers() {
       });
 
       return { sessionId };
-    }
+    },
   );
 
   /**
@@ -210,7 +210,7 @@ export function registerPtyHandlers() {
       const payload =
         typeof data === "string" ? data : Buffer.from(data).toString("utf8");
       session.proc.write(payload);
-    }
+    },
   );
 
   /**
@@ -232,7 +232,7 @@ export function registerPtyHandlers() {
       } catch {
         /* 忽略resize错误 | Ignore resize errors */
       }
-    }
+    },
   );
 
   /**

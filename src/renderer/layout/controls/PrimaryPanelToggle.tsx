@@ -40,7 +40,7 @@ export function PrimaryPanelToggle({
             className={cn(
               shellHeaderButtonClass,
               primaryPanelOpen && shellHeaderButtonActiveClass,
-              className
+              className,
             )}
             onClick={togglePrimaryPanel}
             aria-pressed={primaryPanelOpen}

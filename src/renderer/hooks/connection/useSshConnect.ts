@@ -10,7 +10,7 @@ export function useSshConnect() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { addSession, addToast } = useAppStore(
-    useShallow((s) => ({ addSession: s.addSession, addToast: s.addToast }))
+    useShallow((s) => ({ addSession: s.addSession, addToast: s.addToast })),
   );
   const { recordRecent } = useRecentConnections();
   const [connecting, setConnecting] = useState(false);
@@ -18,7 +18,7 @@ export function useSshConnect() {
   const doConnect = useCallback(
     async (
       payload: SshConnectPayload,
-      meta: { hostLabel: string; hostProfileId?: string }
+      meta: { hostLabel: string; hostProfileId?: string },
     ) => {
       setConnecting(true);
       try {
@@ -48,13 +48,13 @@ export function useSshConnect() {
       } catch (e: unknown) {
         addToast(
           e instanceof Error ? e.message : t("err.connectionFailed"),
-          "error"
+          "error",
         );
       } finally {
         setConnecting(false);
       }
     },
-    [addSession, addToast, navigate, recordRecent, t]
+    [addSession, addToast, navigate, recordRecent, t],
   );
 
   const connectSaved = useCallback(
@@ -80,10 +80,10 @@ export function useSshConnect() {
           passphrase: host.passphrase,
           expectedFingerprint: host.trustedFingerprint,
         },
-        { hostLabel: host.label, hostProfileId: host.id }
+        { hostLabel: host.label, hostProfileId: host.id },
       );
     },
-    [addToast, doConnect, t]
+    [addToast, doConnect, t],
   );
 
   return {

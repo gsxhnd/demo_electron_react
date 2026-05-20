@@ -32,7 +32,7 @@ export function SettingsNav({
           variant="ghost"
           className={cn(
             id === activeSection ? styles.navItemActive : styles.navItem,
-            "h-auto min-h-9 w-full justify-start rounded-[9px]"
+            "h-auto min-h-9 w-full justify-start rounded-[9px]",
           )}
           onClick={() => onSectionChange(id)}
           aria-current={id === activeSection ? "page" : undefined}

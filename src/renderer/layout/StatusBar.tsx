@@ -22,10 +22,10 @@ export function StatusBar() {
       sessions: s.sessions,
       activeSessionId: s.activeSessionId,
       toggleCommandPalette: s.toggleCommandPalette,
-    }))
+    })),
   );
   const active = sessions.find(
-    (session) => session.connectionId === activeSessionId
+    (session) => session.connectionId === activeSessionId,
   );
 
   return (

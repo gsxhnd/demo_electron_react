@@ -3,7 +3,7 @@ import type { AppStoreCreator, SettingsSlice } from "./types";
 
 export const createSettingsSlice: AppStoreCreator<SettingsSlice> = (
   set,
-  get
+  get,
 ) => ({
   settings: null,
   language: "en",

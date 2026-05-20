@@ -17,7 +17,7 @@ export interface ErrorContext {
  */
 export function parseError(
   err: unknown,
-  context: ErrorContext
+  context: ErrorContext,
 ): { message: string; severity: ErrorSeverity } {
   const errorMsg = err instanceof Error ? err.message : String(err);
 
@@ -154,7 +154,7 @@ export function validateFilename(filename: string): {
  */
 export function validateFileSizeForReading(
   bytes: number,
-  maxMB = 10
+  maxMB = 10,
 ): { valid: boolean; warning?: string } {
   const maxBytes = maxMB * 1024 * 1024;
 
@@ -181,7 +181,7 @@ export function validateFileSizeForReading(
  */
 export function formatErrorMessage(
   err: unknown,
-  fallback = "An error occurred"
+  fallback = "An error occurred",
 ): string {
   if (err instanceof Error) {
     return err.message;

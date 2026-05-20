@@ -18,7 +18,7 @@ export function DashboardView() {
       loadSettings: s.loadSettings,
       settings: s.settings,
       sessions: s.sessions,
-    }))
+    })),
   );
   const { recents } = useRecentConnections();
   const { connecting, connectSaved } = useSshConnect();
@@ -47,7 +47,7 @@ export function DashboardView() {
       knownHosts: knownHostsCount,
       recentConnections: recents.length,
     }),
-    [savedHosts.length, sessions.length, knownHostsCount, recents.length]
+    [savedHosts.length, sessions.length, knownHostsCount, recents.length],
   );
 
   return (

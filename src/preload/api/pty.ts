@@ -57,7 +57,7 @@ export const ptyApi = {
   onData: (cb: (payload: { sessionId: string; data: Uint8Array }) => void) => {
     const fn = (
       _: Electron.IpcRendererEvent,
-      payload: { sessionId: string; data: Uint8Array }
+      payload: { sessionId: string; data: Uint8Array },
     ) => cb(payload);
     ipcRenderer.on(IPC_CHANNELS.PTY_LOCAL_DATA, fn);
     return () => {

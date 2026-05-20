@@ -12,7 +12,7 @@ export const LOCAL_WORKBENCH_TAB_ID = "__puck_local_terminal__";
 
 export function buildWorkbenchSessionTabs(
   sessions: RemoteSessionMeta[],
-  localTabTitle: string
+  localTabTitle: string,
 ): WorkbenchSessionTabModel[] {
   const local: WorkbenchSessionTabModel = {
     id: LOCAL_WORKBENCH_TAB_ID,
@@ -40,7 +40,7 @@ export function buildWorkbenchSessionTabs(
 /** Whether the current pathname selects the given tab (exact or normalized). */
 export function isWorkbenchTabActive(
   tab: WorkbenchSessionTabModel,
-  pathname: string
+  pathname: string,
 ): boolean {
   const p = pathname.replace(/\/$/, "") || "/";
   if (tab.connectionType === "local-terminal") {

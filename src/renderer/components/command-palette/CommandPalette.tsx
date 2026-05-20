@@ -45,7 +45,7 @@ function FuzzyHighlight({
           </span>
         ) : (
           <span key={index}>{char}</span>
-        )
+        ),
       )}
     </>
   );
@@ -68,7 +68,7 @@ function KeybindingLabel({ value }: { value: string }) {
 function scoreCommands(
   commands: ReturnType<typeof useCommandRegistry>,
   query: string,
-  recentRank: (id: string) => number
+  recentRank: (id: string) => number,
 ): ScoredPaletteCommand[] {
   const q = query.trim();
 
@@ -92,7 +92,7 @@ function scoreCommands(
   });
 
   const results = scored.filter(
-    (item): item is ScoredPaletteCommand => item !== null
+    (item): item is ScoredPaletteCommand => item !== null,
   );
 
   if (!q) {
@@ -105,7 +105,7 @@ function scoreCommands(
 
   return results.sort(
     (a, b) =>
-      b.score - a.score || a.command.label.localeCompare(b.command.label)
+      b.score - a.score || a.command.label.localeCompare(b.command.label),
   );
 }
 
@@ -115,13 +115,13 @@ export function CommandPalette() {
     useShallow((s) => ({
       commandPaletteOpen: s.commandPaletteOpen,
       setCommandPaletteOpen: s.setCommandPaletteOpen,
-    }))
+    })),
   );
   const { recordRecent, recentRank } = useCommandRecents();
 
   const close = useCallback(
     () => setCommandPaletteOpen(false),
-    [setCommandPaletteOpen]
+    [setCommandPaletteOpen],
   );
   const anchorRect = useCommandCenterAnchor(commandPaletteOpen);
   const commands = useCommandRegistry(close);
@@ -133,7 +133,7 @@ export function CommandPalette() {
 
   const filtered = useMemo(
     () => scoreCommands(commands, search, recentRank),
-    [commands, search, recentRank]
+    [commands, search, recentRank],
   );
 
   const visible = filtered.slice(0, MAX_VISIBLE);
@@ -152,7 +152,7 @@ export function CommandPalette() {
 
   useEffect(() => {
     const el = listRef.current?.querySelector(
-      `[data-index="${selectedIndex}"]`
+      `[data-index="${selectedIndex}"]`,
     ) as HTMLElement | null;
     el?.scrollIntoView({ block: "nearest" });
   }, [selectedIndex]);
@@ -162,7 +162,7 @@ export function CommandPalette() {
       recordRecent(item.command.id);
       item.command.action();
     },
-    [recordRecent]
+    [recordRecent],
   );
 
   const handleKeyDown = useCallback(
@@ -187,7 +187,7 @@ export function CommandPalette() {
         runCommand(visible[selectedIndex]);
       }
     },
-    [close, runCommand, selectedIndex, visible]
+    [close, runCommand, selectedIndex, visible],
   );
 
   if (typeof document === "undefined") return null;
@@ -284,7 +284,7 @@ export function CommandPalette() {
                         aria-selected={isSelected}
                         className={cn(
                           styles.item,
-                          isSelected && styles.itemActive
+                          isSelected && styles.itemActive,
                         )}
                         onClick={() => runCommand(item)}
                         onMouseEnter={() => setSelectedIndex(index)}
@@ -331,6 +331,6 @@ export function CommandPalette() {
         </>
       )}
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 }

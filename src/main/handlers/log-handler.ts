@@ -22,7 +22,7 @@ function truncateMessage(message: string): string {
 }
 
 function sanitizeMeta(
-  meta?: Record<string, unknown>
+  meta?: Record<string, unknown>,
 ): Record<string, unknown> | undefined {
   if (!meta) return undefined;
   try {

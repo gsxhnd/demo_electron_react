@@ -203,7 +203,7 @@ export function addHost(host: Omit<HostProfile, "id">): HostProfile {
  */
 export function updateHost(
   id: string,
-  updates: Partial<HostProfile>
+  updates: Partial<HostProfile>,
 ): HostProfile[] {
   const settings = loadSettings();
   const i = settings.hosts.findIndex((h) => h.id === id);
@@ -243,7 +243,7 @@ export function loadThemes() {
       return [];
     }
     const files = readdirSync(getThemesDir()).filter((f: string) =>
-      f.endsWith(".json")
+      f.endsWith(".json"),
     );
     return files.map((f: string) => {
       const data = JSON.parse(readFileSync(join(getThemesDir(), f), "utf-8"));

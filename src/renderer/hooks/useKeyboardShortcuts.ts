@@ -83,7 +83,7 @@ export function useAppKeyboardShortcuts() {
         action: () => toggleSecondPanel(),
       },
     ],
-    [navigate, toggleCommandPalette, toggleSecondPanel, setSettingsOpen]
+    [navigate, toggleCommandPalette, toggleSecondPanel, setSettingsOpen],
   );
 
   useKeyboardShortcuts(shortcuts);

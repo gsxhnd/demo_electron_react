@@ -31,7 +31,7 @@ export function AddHostDialog() {
       setAddHostOpen: s.setAddHostOpen,
       loadSettings: s.loadSettings,
       addToast: s.addToast,
-    }))
+    })),
   );
 
   const [label, setLabel] = useState("");
@@ -41,7 +41,7 @@ export function AddHostDialog() {
   const [password, setPassword] = useState("");
   const [keyPath, setKeyPath] = useState("");
   const [authType, setAuthType] = useState<"password" | "privateKey">(
-    "password"
+    "password",
   );
   const [submitting, setSubmitting] = useState(false);
 

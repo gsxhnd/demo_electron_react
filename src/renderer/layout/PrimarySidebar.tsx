@@ -24,7 +24,7 @@ export function PrimarySidebar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { sessions, settings } = useAppStore(
-    useShallow((s) => ({ sessions: s.sessions, settings: s.settings }))
+    useShallow((s) => ({ sessions: s.sessions, settings: s.settings })),
   );
   const { connectSaved, connecting } = useSshConnect();
   const section = getSection(location.pathname);

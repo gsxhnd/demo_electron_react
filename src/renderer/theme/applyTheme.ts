@@ -12,7 +12,7 @@ function applyShellTokens(root: HTMLElement, tokens: ThemeTokens): void {
   root.style.setProperty("--color-shell-header", shellHeader);
   root.style.setProperty(
     "--color-shell-header-foreground",
-    shellHeaderForeground
+    shellHeaderForeground,
   );
   root.style.setProperty("--color-title-bar", shellHeader);
   root.style.setProperty("--color-status-bar", shellHeader);
@@ -22,11 +22,11 @@ function applyShellTokens(root: HTMLElement, tokens: ThemeTokens): void {
   root.style.setProperty("--color-list-active", tokens.sidebarPrimary);
   root.style.setProperty(
     "--color-list-active-foreground",
-    tokens.sidebarPrimaryForeground
+    tokens.sidebarPrimaryForeground,
   );
   root.style.setProperty(
     "--color-keybinding-bg",
-    tokens.dark ? tokens.secondary : tokens.muted
+    tokens.dark ? tokens.secondary : tokens.muted,
   );
   root.style.setProperty("--color-keybinding-border", tokens.inputBorder);
 }
@@ -49,7 +49,7 @@ export function applyTheme(tokens: ThemeTokens): void {
   root.style.setProperty("--destructive", tokens.destructive);
   root.style.setProperty(
     "--destructive-foreground",
-    tokens.destructiveForeground
+    tokens.destructiveForeground,
   );
   root.style.setProperty("--popover", tokens.popover);
   root.style.setProperty("--popover-foreground", tokens.popoverForeground);
@@ -64,12 +64,12 @@ export function applyTheme(tokens: ThemeTokens): void {
   root.style.setProperty("--sidebar-primary", tokens.sidebarPrimary);
   root.style.setProperty(
     "--sidebar-primary-foreground",
-    tokens.sidebarPrimaryForeground
+    tokens.sidebarPrimaryForeground,
   );
   root.style.setProperty("--sidebar-accent", tokens.sidebarAccent);
   root.style.setProperty(
     "--sidebar-accent-foreground",
-    tokens.sidebarAccentForeground
+    tokens.sidebarAccentForeground,
   );
   root.style.setProperty("--sidebar-border", tokens.sidebarBorder);
   root.style.setProperty("--sidebar-ring", tokens.sidebarRing);

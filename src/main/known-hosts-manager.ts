@@ -88,7 +88,7 @@ export function addKnownHost(entry: KnownHostEntry) {
   const hosts = loadKnownHosts();
   // 查找是否已存在 | Check if entry already exists
   const idx = hosts.findIndex(
-    (h) => h.host === entry.host && h.port === entry.port
+    (h) => h.host === entry.host && h.port === entry.port,
   );
   if (idx >= 0) {
     hosts[idx] = entry;
@@ -107,7 +107,7 @@ export function addKnownHost(entry: KnownHostEntry) {
  */
 export function findKnownHost(
   host: string,
-  port: number
+  port: number,
 ): KnownHostEntry | undefined {
   return loadKnownHosts().find((h) => h.host === host && h.port === port);
 }
@@ -119,7 +119,7 @@ export function findKnownHost(
  */
 export function removeKnownHost(host: string, port: number): KnownHostEntry[] {
   const hosts = loadKnownHosts().filter(
-    (h) => !(h.host === host && h.port === port)
+    (h) => !(h.host === host && h.port === port),
   );
   saveKnownHosts(hosts);
   return hosts;

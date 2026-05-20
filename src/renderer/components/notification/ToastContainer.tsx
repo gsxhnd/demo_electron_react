@@ -5,7 +5,7 @@ import styles from "./ToastContainer.module.scss";
 
 export function ToastContainer() {
   const { toasts, removeToast } = useAppStore(
-    useShallow((s) => ({ toasts: s.toasts, removeToast: s.removeToast }))
+    useShallow((s) => ({ toasts: s.toasts, removeToast: s.removeToast })),
   );
 
   return (

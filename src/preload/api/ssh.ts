@@ -65,11 +65,11 @@ export const sshApi = {
    * Returns function to remove listener
    */
   onData: (
-    cb: (payload: { connectionId: string; data: Uint8Array }) => void
+    cb: (payload: { connectionId: string; data: Uint8Array }) => void,
   ) => {
     const fn = (
       _: Electron.IpcRendererEvent,
-      payload: { connectionId: string; data: Uint8Array }
+      payload: { connectionId: string; data: Uint8Array },
     ) => cb(payload);
     ipcRenderer.on(IPC_CHANNELS.SSH_DATA, fn);
     return () => {
@@ -87,7 +87,7 @@ export const sshApi = {
   onShellExit: (cb: (payload: { connectionId: string }) => void) => {
     const fn = (
       _: Electron.IpcRendererEvent,
-      payload: { connectionId: string }
+      payload: { connectionId: string },
     ) => cb(payload);
     ipcRenderer.on(IPC_CHANNELS.SSH_SHELL_EXIT, fn);
     return () => {

@@ -28,7 +28,7 @@ export function SecondPanelToggle({
     useShallow((s) => ({
       secondPanelOpen: s.secondPanelOpen,
       toggleSecondPanel: s.toggleSecondPanel,
-    }))
+    })),
   );
 
   return (
@@ -41,7 +41,7 @@ export function SecondPanelToggle({
             className={cn(
               shellHeaderButtonClass,
               secondPanelOpen && shellHeaderButtonActiveClass,
-              className
+              className,
             )}
             onClick={() => toggleSecondPanel()}
             aria-pressed={secondPanelOpen}

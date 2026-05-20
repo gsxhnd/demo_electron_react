@@ -97,24 +97,24 @@ export function XtermPane({
         unsubs.push(
           window.api.onPtyLocalData(({ sessionId: sid, data }) => {
             if (sid === sessionId) term.write(new Uint8Array(data));
-          })
+          }),
         );
         unsubs.push(
           window.api.onPtyLocalExit(({ sessionId: sid }) => {
             if (sid === sessionId) onExit?.();
-          })
+          }),
         );
       } else {
         unsubs.push(
           window.api.onSshData(({ connectionId, data }) => {
             if (connectionId === mode.connectionId)
               term.write(new Uint8Array(data));
-          })
+          }),
         );
         unsubs.push(
           window.api.onSshShellExit(({ connectionId }) => {
             if (connectionId === mode.connectionId) onExit?.();
-          })
+          }),
         );
         applyResize();
       }

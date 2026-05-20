@@ -7,13 +7,13 @@ export const createSessionSlice: AppStoreCreator<SessionSlice> = (set) => ({
   addSession: (meta) => {
     set((state) => {
       const existing = state.sessions.find(
-        (s) => s.connectionId === meta.connectionId
+        (s) => s.connectionId === meta.connectionId,
       );
       if (existing) {
         return {
           activeSessionId: meta.connectionId,
           sessions: state.sessions.map((s) =>
-            s.connectionId === meta.connectionId ? { ...s, ...meta } : s
+            s.connectionId === meta.connectionId ? { ...s, ...meta } : s,
           ),
         };
       }
@@ -30,7 +30,7 @@ export const createSessionSlice: AppStoreCreator<SessionSlice> = (set) => ({
   removeSession: (connectionId) => {
     set((state) => {
       const sessions = state.sessions.filter(
-        (s) => s.connectionId !== connectionId
+        (s) => s.connectionId !== connectionId,
       );
       const activeSessionId =
         state.activeSessionId === connectionId
@@ -47,7 +47,7 @@ export const createSessionSlice: AppStoreCreator<SessionSlice> = (set) => ({
   updateSessionStatus: (connectionId, status) =>
     set((state) => ({
       sessions: state.sessions.map((s) =>
-        s.connectionId === connectionId ? { ...s, status } : s
+        s.connectionId === connectionId ? { ...s, status } : s,
       ),
     })),
 });

@@ -2,7 +2,7 @@ import { ipcMain, dialog, type BrowserWindow } from "electron";
 import { IPC_CHANNELS } from "../../shared/ipc";
 
 export function registerDialogHandlers(
-  getMainWindow: () => BrowserWindow | null
+  getMainWindow: () => BrowserWindow | null,
 ) {
   ipcMain.handle(IPC_CHANNELS.DIALOG_OPEN_DIRECTORY, async () => {
     const win = getMainWindow();
@@ -34,6 +34,6 @@ export function registerDialogHandlers(
       });
       if (result.canceled || !result.filePath) return null;
       return result.filePath;
-    }
+    },
   );
 }

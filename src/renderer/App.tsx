@@ -35,7 +35,7 @@ function AppContent() {
       updateSettings: s.updateSettings,
       primaryPanelOpen: s.primaryPanelOpen,
       setPrimaryPanelOpen: s.setPrimaryPanelOpen,
-    }))
+    })),
   );
   const location = useLocation();
   const { i18n } = useTranslation();
@@ -81,7 +81,7 @@ function AppContent() {
         });
       }
     },
-    [setPrimaryPanelOpen, updateSettings]
+    [setPrimaryPanelOpen, updateSettings],
   );
 
   return (

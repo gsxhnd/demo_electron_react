@@ -10,7 +10,7 @@ export function useRemoteShellLifecycle(
   cid: string,
   meta: RemoteSessionMeta | undefined,
   getState: () => SessionUIState,
-  rerender: () => void
+  rerender: () => void,
 ) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ export function useRemoteShellLifecycle(
         removeSession: s.removeSession,
         updateSessionStatus: s.updateSessionStatus,
         addToast: s.addToast,
-      }))
+      })),
     );
 
   const startRemoteShell = useCallback(
@@ -41,7 +41,7 @@ export function useRemoteShellLifecycle(
         if (cancelledRef?.current) return;
         addToast(
           e instanceof Error ? e.message : t("session.shellFailed"),
-          "error"
+          "error",
         );
         s.shellPhase = "exited";
         updateSessionStatus(cid, "failed");
@@ -51,7 +51,7 @@ export function useRemoteShellLifecycle(
         }
       }
     },
-    [cid, addToast, t, navigate, updateSessionStatus, getState, rerender]
+    [cid, addToast, t, navigate, updateSessionStatus, getState, rerender],
   );
 
   useEffect(() => {

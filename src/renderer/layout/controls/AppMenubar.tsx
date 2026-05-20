@@ -44,7 +44,7 @@ export function AppMenubar() {
         toggleSecondPanel: s.toggleSecondPanel,
         toggleCommandPalette: s.toggleCommandPalette,
         setSettingsOpen: s.setSettingsOpen,
-      }))
+      })),
     );
 
   return (

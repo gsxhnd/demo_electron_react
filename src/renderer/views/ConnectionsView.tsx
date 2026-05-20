@@ -16,7 +16,7 @@ export function ConnectionsView() {
       loadSettings: s.loadSettings,
       setAddHostOpen: s.setAddHostOpen,
       addToast: s.addToast,
-    }))
+    })),
   );
   const { connectSaved, connecting } = useSshConnect();
 

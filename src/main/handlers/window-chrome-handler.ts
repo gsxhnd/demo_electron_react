@@ -2,7 +2,7 @@ import { ipcMain, type BrowserWindow } from "electron";
 import { IPC_CHANNELS } from "../../shared/ipc";
 
 export function registerWindowChromeHandlers(
-  getMainWindow: () => BrowserWindow | null
+  getMainWindow: () => BrowserWindow | null,
 ) {
   ipcMain.on(IPC_CHANNELS.WINDOW_MINIMIZE, () => getMainWindow()?.minimize());
 
@@ -19,6 +19,6 @@ export function registerWindowChromeHandlers(
 
   ipcMain.handle(
     IPC_CHANNELS.WINDOW_IS_MAXIMIZED,
-    () => getMainWindow()?.isMaximized() ?? false
+    () => getMainWindow()?.isMaximized() ?? false,
   );
 }

@@ -2,28 +2,28 @@ import { lazy, Suspense } from "react";
 import type { ViewType } from "@shared/types";
 
 const DashboardView = lazy(() =>
-  import("./views/DashboardView").then((m) => ({ default: m.DashboardView }))
+  import("./views/DashboardView").then((m) => ({ default: m.DashboardView })),
 );
 const ConnectionsView = lazy(() =>
   import("./views/ConnectionsView").then((m) => ({
     default: m.ConnectionsView,
-  }))
+  })),
 );
 const LocalTerminalView = lazy(() =>
   import("./views/LocalTerminalView").then((m) => ({
     default: m.LocalTerminalView,
-  }))
+  })),
 );
 const SessionView = lazy(() =>
-  import("./views/SessionView").then((m) => ({ default: m.SessionView }))
+  import("./views/SessionView").then((m) => ({ default: m.SessionView })),
 );
 const SessionsOverviewView = lazy(() =>
   import("./views/SessionsOverviewView").then((m) => ({
     default: m.SessionsOverviewView,
-  }))
+  })),
 );
 const FilesView = lazy(() =>
-  import("./views/FilesView").then((m) => ({ default: m.FilesView }))
+  import("./views/FilesView").then((m) => ({ default: m.FilesView })),
 );
 
 const VIEW_TO_PATH: Record<ViewType, string> = {

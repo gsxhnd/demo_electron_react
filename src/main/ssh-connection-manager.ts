@@ -141,7 +141,7 @@ function loadPrivateKey(path: string): Buffer | undefined {
 export function createSshConnection(
   wc: WebContents,
   payload: SshConnectPayload,
-  connectionId: string
+  connectionId: string,
 ): Promise<SshConnectResult> {
   return new Promise((resolve, reject) => {
     const client = new Client();

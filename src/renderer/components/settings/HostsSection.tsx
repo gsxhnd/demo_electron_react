@@ -41,7 +41,7 @@ interface HostsSectionProps {
 export function HostsSection({ labels, hosts }: HostsSectionProps) {
   const { t } = useTranslation();
   const { loadSettings, addToast } = useAppStore(
-    useShallow((s) => ({ loadSettings: s.loadSettings, addToast: s.addToast }))
+    useShallow((s) => ({ loadSettings: s.loadSettings, addToast: s.addToast })),
   );
 
   const [newLabel, setNewLabel] = useState("");
@@ -51,7 +51,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
   const [newPassword, setNewPassword] = useState("");
   const [newKeyPath, setNewKeyPath] = useState("");
   const [authType, setAuthType] = useState<"password" | "privateKey">(
-    "password"
+    "password",
   );
 
   const resetForm = () => {

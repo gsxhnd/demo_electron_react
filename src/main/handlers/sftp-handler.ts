@@ -78,7 +78,7 @@ export function registerSftpHandlers() {
           resolve(out);
         });
       });
-    }
+    },
   );
 
   /**
@@ -105,7 +105,7 @@ export function registerSftpHandlers() {
           // 检查文件大小限制 | Check file size limit
           if (data.length > MAX_REMOTE_TEXT_BYTES) {
             reject(
-              new Error(`File too large (max ${MAX_REMOTE_TEXT_BYTES} bytes)`)
+              new Error(`File too large (max ${MAX_REMOTE_TEXT_BYTES} bytes)`),
             );
             return;
           }
@@ -113,7 +113,7 @@ export function registerSftpHandlers() {
           resolve(data.toString("utf8"));
         });
       });
-    }
+    },
   );
 
   /**
@@ -131,7 +131,7 @@ export function registerSftpHandlers() {
       _event,
       connectionId: string,
       remotePath: string,
-      content: string
+      content: string,
     ) => {
       const sftp = await getSftp(connectionId);
 
@@ -144,7 +144,7 @@ export function registerSftpHandlers() {
           }
         });
       });
-    }
+    },
   );
 
   /**
@@ -170,7 +170,7 @@ export function registerSftpHandlers() {
           }
         });
       });
-    }
+    },
   );
 
   /**
@@ -196,7 +196,7 @@ export function registerSftpHandlers() {
           }
         });
       });
-    }
+    },
   );
 
   /**
@@ -222,7 +222,7 @@ export function registerSftpHandlers() {
           }
         });
       });
-    }
+    },
   );
 
   /**
@@ -260,7 +260,7 @@ export function registerSftpHandlers() {
           });
         });
       });
-    }
+    },
   );
 
   /**
@@ -286,7 +286,7 @@ export function registerSftpHandlers() {
           }
         });
       });
-    }
+    },
   );
 
   /**
@@ -308,7 +308,7 @@ export function registerSftpHandlers() {
           resolve(!err);
         });
       });
-    }
+    },
   );
 
   /**
@@ -327,7 +327,7 @@ export function registerSftpHandlers() {
       event,
       connectionId: string,
       remotePath: string,
-      localPath: string
+      localPath: string,
     ) => {
       if (!existsSync(localPath)) {
         throw new Error("Local file not found");
@@ -377,7 +377,7 @@ export function registerSftpHandlers() {
           resolve();
         });
       });
-    }
+    },
   );
 
   /**
@@ -396,7 +396,7 @@ export function registerSftpHandlers() {
       event,
       connectionId: string,
       remotePath: string,
-      localPath: string
+      localPath: string,
     ) => {
       const wc = event.sender;
       const sftp = await getSftp(connectionId);
@@ -456,6 +456,6 @@ export function registerSftpHandlers() {
           }
         });
       });
-    }
+    },
   );
 }
