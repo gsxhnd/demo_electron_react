@@ -23,7 +23,7 @@ export function useSshConnect() {
       setConnecting(true);
       try {
         const { connectionId, fingerprint, isNewHost } =
-          await window.api.sshConnect(payload);
+          await window.api.ssh.connect(payload);
         addSession({
           connectionId,
           hostLabel: meta.hostLabel,

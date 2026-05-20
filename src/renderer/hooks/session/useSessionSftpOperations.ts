@@ -23,7 +23,7 @@ export function useSessionSftpOperations(
       try {
         let stat: SftpListEntry | null = null;
         try {
-          stat = await window.api.sftpStat(cid, remotePath);
+          stat = await window.api.sftp.stat(cid, remotePath);
         } catch {
           // proceed anyway
         }
@@ -35,7 +35,7 @@ export function useSessionSftpOperations(
           if (!ok) return;
         }
 
-        const text = await window.api.sftpReadFileText(cid, remotePath);
+        const text = await window.api.sftp.readFileText(cid, remotePath);
         const s = getState();
         s.editor = { path: remotePath, text };
         rerender();
@@ -80,7 +80,7 @@ export function useSessionSftpOperations(
       const s = getState();
       const path = joinRemote(s.cwd, name);
       try {
-        await window.api.sftpMkdir(cid, path);
+        await window.api.sftp.mkdir(cid, path);
         addToast(t("session.folderCreated"), "success");
         setNewFolderPrompt(false);
         await refreshDir();
@@ -106,7 +106,7 @@ export function useSessionSftpOperations(
       const newPath = joinRemote(s.cwd, newName.trim());
       (async () => {
         try {
-          await window.api.sftpRename(cid, oldPath, newPath);
+          await window.api.sftp.rename(cid, oldPath, newPath);
           addToast(t("session.renamed"), "success");
           await refreshDir();
         } catch (e: unknown) {
@@ -131,9 +131,9 @@ export function useSessionSftpOperations(
       (async () => {
         try {
           if (entry.isDirectory) {
-            await window.api.sftpRmdir(cid, path);
+            await window.api.sftp.rmdir(cid, path);
           } else {
-            await window.api.sftpUnlink(cid, path);
+            await window.api.sftp.unlink(cid, path);
           }
           addToast(t("session.deleted"), "success");
           await refreshDir();
@@ -153,7 +153,7 @@ export function useSessionSftpOperations(
       const s = getState();
       const path = joinRemote(s.cwd, entry.name);
       try {
-        const detail = await window.api.sftpStat(cid, path);
+        const detail = await window.api.sftp.stat(cid, path);
         return { entry, detail };
       } catch (e: unknown) {
         addToast(e instanceof Error ? e.message : "Stat failed", "error");
@@ -164,20 +164,20 @@ export function useSessionSftpOperations(
   );
 
   const handleUpload = useCallback(async () => {
-    const local = await window.api.openFile();
+    const local = await window.api.dialogs.openFile();
     if (!local) return;
     const s = getState();
     const base = local.split(/[/\\]/).pop() || "upload.bin";
     const remotePath = joinRemote(s.cwd, base);
     try {
-      const exists = await window.api.sftpExists(cid, remotePath);
+      const exists = await window.api.sftp.exists(cid, remotePath);
       if (exists) {
         const ok = window.confirm(
           t("session.overwriteConfirm", { name: base }),
         );
         if (!ok) return;
       }
-      await window.api.sftpUploadFromLocal(cid, remotePath, local);
+      await window.api.sftp.uploadFromLocal(cid, remotePath, local);
       addToast(t("session.uploaded"), "success");
       await refreshDir();
     } catch (e: unknown) {

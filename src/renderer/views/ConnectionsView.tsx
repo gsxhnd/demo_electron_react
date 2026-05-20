@@ -27,7 +27,7 @@ export function ConnectionsView() {
   const hosts = settings?.hosts ?? [];
 
   const handleRemove = async (id: string) => {
-    await window.api.hostsRemove(id);
+    await window.api.hosts.remove(id);
     await loadSettings();
     addToast(t("settings.hostRemoved"), "info");
   };

@@ -35,7 +35,7 @@ export function useLocalFilesPane() {
     async (dir: string) => {
       setState({ localLoading: true, localError: null });
       try {
-        const entries = await window.api.localReaddir(dir);
+        const entries = await window.api.local.readdir(dir);
         const sorted = entries.sort((a, b) => {
           if (a.isDirectory !== b.isDirectory) return b.isDirectory ? 1 : -1;
           return a.name.localeCompare(b.name);
@@ -74,7 +74,7 @@ export function useLocalFilesPane() {
         state.localCwd +
         (state.localCwd.endsWith("/") ? "" : "/") +
         newFolderName;
-      await window.api.localMkdir(path);
+      await window.api.local.mkdir(path);
       setNewFolderName("");
       setShowNewFolderInput(false);
       await loadLocalDirectory(state.localCwd);
@@ -91,9 +91,9 @@ export function useLocalFilesPane() {
       if (!confirm(`${t("workbench.confirmDelete")} "${entry.name}"?`)) return;
       try {
         if (entry.isDirectory) {
-          await window.api.localRmdir(entry.path);
+          await window.api.local.rmdir(entry.path);
         } else {
-          await window.api.localUnlink(entry.path);
+          await window.api.local.unlink(entry.path);
         }
         await loadLocalDirectory(state.localCwd);
         addToast(t("workbench.deleteSuccess"), "success");

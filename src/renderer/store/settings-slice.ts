@@ -9,7 +9,7 @@ export const createSettingsSlice: AppStoreCreator<SettingsSlice> = (
   language: "en",
 
   loadSettings: async () => {
-    const settings = await window.api.getSettings();
+    const settings = await window.api.settings.get();
     set({
       settings,
       language: (settings.language as Language) || "en",
@@ -17,7 +17,7 @@ export const createSettingsSlice: AppStoreCreator<SettingsSlice> = (
   },
 
   updateSettings: async (partial) => {
-    const updated = await window.api.setSettings(partial);
+    const updated = await window.api.settings.set(partial);
     set({ settings: updated });
   },
 

@@ -183,7 +183,7 @@ export function SettingsView() {
 
                 {activeSection === "terminal" && (
                   <TerminalSection
-                    showWindowsShell={window.api.platform === "win32"}
+                    showWindowsShell={window.api.window.platform === "win32"}
                     labels={terminalLabels}
                     fontSize={termValues.fontSize}
                     scrollback={termValues.scrollback}

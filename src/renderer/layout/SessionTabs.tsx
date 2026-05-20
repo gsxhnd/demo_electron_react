@@ -46,7 +46,7 @@ export function SessionTabs() {
   );
 
   const closeRemoteSession = async (connectionId: string) => {
-    await window.api.sshDisconnect(connectionId);
+    await window.api.ssh.disconnect(connectionId);
     removeSession(connectionId);
     const remaining = tabs.filter(
       (t) => t.id !== connectionId && t.id !== "__puck_local_terminal__",
@@ -65,7 +65,7 @@ export function SessionTabs() {
       (t) => t.closable && t.connectionId !== connectionId,
     );
     for (const tab of others) {
-      await window.api.sshDisconnect(tab.connectionId);
+      await window.api.ssh.disconnect(tab.connectionId);
       removeSession(tab.connectionId);
     }
   };
@@ -73,7 +73,7 @@ export function SessionTabs() {
   const closeAllTabs = async () => {
     const closable = tabs.filter((t) => t.closable);
     for (const tab of closable) {
-      await window.api.sshDisconnect(tab.connectionId);
+      await window.api.ssh.disconnect(tab.connectionId);
       removeSession(tab.connectionId);
     }
     navigate("/");

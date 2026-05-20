@@ -15,79 +15,89 @@ import { localFilesApi } from "./local-files";
 import { logApi } from "./log";
 
 /**
- * 合并所有API模块为统一的api对象
- * Merges all API modules into unified api object
+ * 合并所有API模块为分层的api对象
+ * Merges all API modules into hierarchical api object with namespace organization
  */
 export const api = {
-  // 配置管理 | Configuration Management
-  getSettings: settingsApi.getSettings,
-  setSettings: settingsApi.setSettings,
-  getThemes: settingsApi.getThemes,
+  settings: {
+    get: settingsApi.getSettings,
+    set: settingsApi.setSettings,
+    getThemes: settingsApi.getThemes,
+  },
 
-  // 主机配置 | Host Management
-  hostsAdd: hostsApi.add,
-  hostsUpdate: hostsApi.update,
-  hostsRemove: hostsApi.remove,
+  hosts: {
+    add: hostsApi.add,
+    update: hostsApi.update,
+    remove: hostsApi.remove,
+  },
 
-  // 窗口管理 | Window Management
-  minimize: windowApi.minimize,
-  maximize: windowApi.maximize,
-  close: windowApi.close,
-  isMaximized: windowApi.isMaximized,
-  onMaximizedChange: windowApi.onMaximizedChange,
-  platform: windowApi.platform,
+  window: {
+    minimize: windowApi.minimize,
+    maximize: windowApi.maximize,
+    close: windowApi.close,
+    isMaximized: windowApi.isMaximized,
+    onMaximizedChange: windowApi.onMaximizedChange,
+    platform: windowApi.platform,
+  },
 
-  // 文件对话框 | File Dialogs
-  openDirectory: dialogsApi.openDirectory,
-  openFile: dialogsApi.openFile,
-  saveFile: dialogsApi.saveFile,
+  dialogs: {
+    openDirectory: dialogsApi.openDirectory,
+    openFile: dialogsApi.openFile,
+    saveFile: dialogsApi.saveFile,
+  },
 
-  // PTY终端 | PTY Terminal
-  ptyLocalCreate: ptyApi.create,
-  ptyLocalWrite: ptyApi.write,
-  ptyLocalResize: ptyApi.resize,
-  ptyLocalKill: ptyApi.kill,
-  onPtyLocalData: ptyApi.onData,
-  onPtyLocalExit: ptyApi.onExit,
+  pty: {
+    create: ptyApi.create,
+    write: ptyApi.write,
+    resize: ptyApi.resize,
+    kill: ptyApi.kill,
+    onData: ptyApi.onData,
+    onExit: ptyApi.onExit,
+  },
 
-  // SSH连接 | SSH Connection
-  sshConnect: sshApi.connect,
-  sshDisconnect: sshApi.disconnect,
-  sshShellStart: sshApi.shellStart,
-  sshShellWrite: sshApi.shellWrite,
-  sshShellResize: sshApi.shellResize,
-  onSshData: sshApi.onData,
-  onSshShellExit: sshApi.onShellExit,
+  ssh: {
+    connect: sshApi.connect,
+    disconnect: sshApi.disconnect,
+    shellStart: sshApi.shellStart,
+    shellWrite: sshApi.shellWrite,
+    shellResize: sshApi.shellResize,
+    onData: sshApi.onData,
+    onShellExit: sshApi.onShellExit,
+  },
 
-  // Known Hosts | Known Hosts Management
-  knownHostsList: knownHostsApi.list,
-  knownHostsRemove: knownHostsApi.remove,
-  knownHostsClear: knownHostsApi.clear,
+  knownHosts: {
+    list: knownHostsApi.list,
+    remove: knownHostsApi.remove,
+    clear: knownHostsApi.clear,
+  },
 
-  // SFTP文件操作 | SFTP File Operations
-  sftpReaddir: sftpApi.readdir,
-  sftpReadFileText: sftpApi.readFileText,
-  sftpWriteFileText: sftpApi.writeFileText,
-  sftpMkdir: sftpApi.mkdir,
-  sftpRmdir: sftpApi.rmdir,
-  sftpRename: sftpApi.rename,
-  sftpStat: sftpApi.stat,
-  sftpUnlink: sftpApi.unlink,
-  sftpUploadFromLocal: sftpApi.uploadFromLocal,
-  sftpDownloadToLocal: sftpApi.downloadToLocal,
-  sftpExists: sftpApi.exists,
-  onSftpTransferProgress: sftpApi.onTransferProgress,
+  sftp: {
+    readdir: sftpApi.readdir,
+    readFileText: sftpApi.readFileText,
+    writeFileText: sftpApi.writeFileText,
+    mkdir: sftpApi.mkdir,
+    rmdir: sftpApi.rmdir,
+    rename: sftpApi.rename,
+    stat: sftpApi.stat,
+    unlink: sftpApi.unlink,
+    uploadFromLocal: sftpApi.uploadFromLocal,
+    downloadToLocal: sftpApi.downloadToLocal,
+    exists: sftpApi.exists,
+    onTransferProgress: sftpApi.onTransferProgress,
+  },
 
-  // 本地文件操作 | Local File Operations
-  localReaddir: localFilesApi.readdir,
-  localStat: localFilesApi.stat,
-  localMkdir: localFilesApi.mkdir,
-  localRmdir: localFilesApi.rmdir,
-  localUnlink: localFilesApi.unlink,
-  localRename: localFilesApi.rename,
+  local: {
+    readdir: localFilesApi.readdir,
+    stat: localFilesApi.stat,
+    mkdir: localFilesApi.mkdir,
+    rmdir: localFilesApi.rmdir,
+    unlink: localFilesApi.unlink,
+    rename: localFilesApi.rename,
+  },
 
-  // Logging | Logging
-  logWrite: logApi.logWrite,
+  log: {
+    write: logApi.logWrite,
+  },
 };
 
 /**

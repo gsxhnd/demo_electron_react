@@ -53,7 +53,7 @@ export function SessionView() {
     s.loadingDir = true;
     rerender();
     try {
-      const list = await window.api.sftpReaddir(cid, s.cwd);
+      const list = await window.api.sftp.readdir(cid, s.cwd);
       s.entries = list;
     } catch (e: unknown) {
       addToast(

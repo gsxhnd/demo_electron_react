@@ -80,7 +80,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
         authType === "privateKey" ? newKeyPath || undefined : undefined,
     };
     try {
-      await window.api.hostsAdd(host);
+      await window.api.hosts.add(host);
       resetForm();
       await loadSettings();
       addToast(t("settings.hostSaved"), "success");
@@ -90,7 +90,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
   };
 
   const removeHost = async (id: string) => {
-    await window.api.hostsRemove(id);
+    await window.api.hosts.remove(id);
     await loadSettings();
     addToast(t("settings.hostRemoved"), "info");
   };

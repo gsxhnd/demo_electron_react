@@ -66,9 +66,9 @@ export function XtermPane({
     term.onData((d) => {
       if (mode.kind === "local") {
         const sid = sessionIdRef.current;
-        if (sid) void window.api.ptyLocalWrite(sid, d);
+        if (sid) void window.api.pty.write(sid, d);
       } else {
-        void window.api.sshShellWrite(mode.connectionId, d);
+        void window.api.ssh.shellWrite(mode.connectionId, d);
       }
     });
 
@@ -77,9 +77,9 @@ export function XtermPane({
       const { cols, rows } = term;
       if (mode.kind === "local") {
         const sid = sessionIdRef.current;
-        if (sid) void window.api.ptyLocalResize(sid, cols, rows);
+        if (sid) void window.api.pty.resize(sid, cols, rows);
       } else {
-        void window.api.sshShellResize(mode.connectionId, cols, rows);
+        void window.api.ssh.shellResize(mode.connectionId, cols, rows);
       }
     };
 
@@ -88,31 +88,31 @@ export function XtermPane({
 
     async function boot() {
       if (mode.kind === "local") {
-        const { sessionId } = await window.api.ptyLocalCreate({
+        const { sessionId } = await window.api.pty.create({
           cols: term.cols,
           rows: term.rows,
           shell: windowsShell,
         });
         sessionIdRef.current = sessionId;
         unsubs.push(
-          window.api.onPtyLocalData(({ sessionId: sid, data }) => {
+          window.api.pty.onData(({ sessionId: sid, data }) => {
             if (sid === sessionId) term.write(new Uint8Array(data));
           }),
         );
         unsubs.push(
-          window.api.onPtyLocalExit(({ sessionId: sid }) => {
+          window.api.pty.onExit(({ sessionId: sid }) => {
             if (sid === sessionId) onExit?.();
           }),
         );
       } else {
         unsubs.push(
-          window.api.onSshData(({ connectionId, data }) => {
+          window.api.ssh.onData(({ connectionId, data }) => {
             if (connectionId === mode.connectionId)
               term.write(new Uint8Array(data));
           }),
         );
         unsubs.push(
-          window.api.onSshShellExit(({ connectionId }) => {
+          window.api.ssh.onShellExit(({ connectionId }) => {
             if (connectionId === mode.connectionId) onExit?.();
           }),
         );
@@ -126,7 +126,7 @@ export function XtermPane({
       ro.disconnect();
       unsubs.forEach((u) => u());
       if (mode.kind === "local" && sessionIdRef.current) {
-        void window.api.ptyLocalKill(sessionIdRef.current);
+        void window.api.pty.kill(sessionIdRef.current);
         sessionIdRef.current = null;
       }
       term.dispose();

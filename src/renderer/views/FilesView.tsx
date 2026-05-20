@@ -60,7 +60,7 @@ export function FilesView() {
       setRemoteLoading(true);
       setRemoteError(null);
       try {
-        const entries = (await window.api.sftpReaddir(
+        const entries = (await window.api.sftp.readdir(
           connectionId,
           cwd,
         )) as SftpListEntry[];
@@ -90,7 +90,7 @@ export function FilesView() {
 
   useEffect(() => {
     if (!connectionId) return;
-    const unsubscribe = window.api.onSftpTransferProgress(
+    const unsubscribe = window.api.sftp.onTransferProgress(
       (payload: SftpTransferProgress) => {
         if (payload.connectionId !== connectionId) return;
         setTransfers((prev) => {
@@ -150,7 +150,7 @@ export function FilesView() {
           );
           if (!ok) return;
         }
-        const text = await window.api.sftpReadFileText(
+        const text = await window.api.sftp.readFileText(
           connectionId,
           remotePath,
         );
@@ -170,7 +170,7 @@ export function FilesView() {
     if (!name?.trim()) return;
     const remotePath = joinRemote(remoteCwd, name.trim());
     try {
-      await window.api.sftpMkdir(connectionId, remotePath);
+      await window.api.sftp.mkdir(connectionId, remotePath);
       await refreshRemote(remoteCwd);
     } catch (err: unknown) {
       window.alert(
@@ -181,19 +181,23 @@ export function FilesView() {
 
   const handleRemoteUpload = useCallback(async () => {
     if (!connectionId) return;
-    const localPath = await window.api.openFile();
+    const localPath = await window.api.dialogs.openFile();
     if (!localPath) return;
     const fileName = localPath.split(/[/\\]/).pop() || "upload.bin";
     const remotePath = joinRemote(remoteCwd, fileName);
     try {
-      const exists = await window.api.sftpExists(connectionId, remotePath);
+      const exists = await window.api.sftp.exists(connectionId, remotePath);
       if (exists) {
         const ok = window.confirm(
           t("session.overwriteConfirm", { name: fileName }),
         );
         if (!ok) return;
       }
-      await window.api.sftpUploadFromLocal(connectionId, remotePath, localPath);
+      await window.api.sftp.uploadFromLocal(
+        connectionId,
+        remotePath,
+        localPath,
+      );
       await refreshRemote(remoteCwd);
     } catch (err: unknown) {
       window.alert(
@@ -206,10 +210,10 @@ export function FilesView() {
     async (entry: SftpListEntry) => {
       if (!connectionId || entry.isDirectory) return;
       const remotePath = joinRemote(remoteCwd, entry.name);
-      const savePath = await window.api.saveFile(entry.name);
+      const savePath = await window.api.dialogs.saveFile(entry.name);
       if (!savePath) return;
       try {
-        await window.api.sftpDownloadToLocal(
+        await window.api.sftp.downloadToLocal(
           connectionId,
           remotePath,
           savePath,
@@ -234,7 +238,7 @@ export function FilesView() {
       const oldPath = joinRemote(remoteCwd, entry.name);
       const newPath = joinRemote(remoteCwd, name.trim());
       try {
-        await window.api.sftpRename(connectionId, oldPath, newPath);
+        await window.api.sftp.rename(connectionId, oldPath, newPath);
         await refreshRemote(remoteCwd);
       } catch (err: unknown) {
         window.alert(
@@ -255,9 +259,9 @@ export function FilesView() {
       const path = joinRemote(remoteCwd, entry.name);
       try {
         if (entry.isDirectory) {
-          await window.api.sftpRmdir(connectionId, path);
+          await window.api.sftp.rmdir(connectionId, path);
         } else {
-          await window.api.sftpUnlink(connectionId, path);
+          await window.api.sftp.unlink(connectionId, path);
         }
         await refreshRemote(remoteCwd);
       } catch (err: unknown) {
@@ -274,7 +278,7 @@ export function FilesView() {
       if (!connectionId) return;
       const remotePath = joinRemote(remoteCwd, entry.name);
       try {
-        const detail = await window.api.sftpStat(connectionId, remotePath);
+        const detail = await window.api.sftp.stat(connectionId, remotePath);
         window.alert(
           `${detail.name}\n${detail.longname}\nSize: ${detail.size} bytes`,
         );

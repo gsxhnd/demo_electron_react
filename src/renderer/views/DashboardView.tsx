@@ -30,7 +30,7 @@ export function DashboardView() {
 
   useEffect(() => {
     let cancelled = false;
-    void window.api.knownHostsList().then((hosts) => {
+    void window.api.knownHosts.list().then((hosts) => {
       if (!cancelled) setKnownHostsCount(hosts.length);
     });
     return () => {

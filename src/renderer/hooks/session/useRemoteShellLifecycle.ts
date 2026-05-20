@@ -32,7 +32,7 @@ export function useRemoteShellLifecycle(
       updateSessionStatus(cid, "connecting");
       rerender();
       try {
-        await window.api.sshShellStart(cid);
+        await window.api.ssh.shellStart(cid);
         if (cancelledRef?.current) return;
         s.shellPhase = "connected";
         updateSessionStatus(cid, "connected");

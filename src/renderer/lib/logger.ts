@@ -32,7 +32,7 @@ function write(
     }
   }
 
-  window.api.logWrite({
+  window.api.log.write({
     level,
     message: text,
     module,

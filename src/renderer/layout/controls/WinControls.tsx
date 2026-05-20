@@ -36,7 +36,7 @@ export function WinControls() {
           render={
             <button
               type="button"
-              onClick={() => window.api.minimize()}
+              onClick={() => window.api.window.minimize()}
               className={`${btnClass} hover:bg-[color-mix(in_oklab,var(--color-shell-header-foreground)_10%,transparent)] hover:text-[var(--color-shell-header-foreground)]`}
               aria-label={t("titleBar.minimize")}
             >
@@ -51,7 +51,7 @@ export function WinControls() {
           render={
             <button
               type="button"
-              onClick={() => window.api.maximize()}
+              onClick={() => window.api.window.maximize()}
               className={`${btnClass} hover:bg-[color-mix(in_oklab,var(--color-shell-header-foreground)_10%,transparent)] hover:text-[var(--color-shell-header-foreground)]`}
               aria-label={
                 isMaximized ? t("titleBar.restore") : t("titleBar.maximize")
@@ -74,7 +74,7 @@ export function WinControls() {
           render={
             <button
               type="button"
-              onClick={() => window.api.close()}
+              onClick={() => window.api.window.close()}
               className={`${btnClass} hover:bg-[var(--color-destructive)] hover:text-[var(--color-destructive-foreground)]`}
               aria-label={t("titleBar.close")}
             >

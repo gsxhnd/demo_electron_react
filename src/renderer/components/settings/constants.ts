@@ -1,4 +1,4 @@
-export const isDarwin = window.api.platform === "darwin";
+export const isDarwin = window.api.window.platform === "darwin";
 export const modKey = isDarwin ? "\u2318" : "Ctrl";
 
 export type SettingsSection =

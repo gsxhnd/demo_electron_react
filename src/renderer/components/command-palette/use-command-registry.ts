@@ -6,7 +6,7 @@ import { useAppStore } from "@renderer/store";
 import type { PaletteCommand } from "./types";
 
 function formatKeybinding(keys: string): string {
-  if (window.api.platform !== "darwin") return keys;
+  if (window.api.window.platform !== "darwin") return keys;
   return keys.replace(/Ctrl/g, "⌘").replace(/Alt/g, "⌥").replace(/Shift/g, "⇧");
 }
 
@@ -92,7 +92,7 @@ export function useCommandRegistry(onClose: () => void): PaletteCommand[] {
         label: t("commands.clearSession"),
         action: () => {
           for (const s of sessions) {
-            void window.api.sshDisconnect(s.connectionId);
+            void window.api.ssh.disconnect(s.connectionId);
             removeSession(s.connectionId);
           }
           close();

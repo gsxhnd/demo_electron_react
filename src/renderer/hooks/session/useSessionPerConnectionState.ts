@@ -31,7 +31,7 @@ export function useSessionPerConnectionState(cid: string) {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
 
   useEffect(() => {
-    return window.api.onSftpTransferProgress((payload) => {
+    return window.api.sftp.onTransferProgress((payload) => {
       const s = stateMapRef.current.get(payload.connectionId);
       if (!s) return;
       const existing = s.transfers.find(

@@ -72,7 +72,7 @@ export function AddHostDialog() {
         authType === "privateKey" ? keyPath || undefined : undefined,
     };
     try {
-      await window.api.hostsAdd(profile);
+      await window.api.hosts.add(profile);
       resetForm();
       setAddHostOpen(false);
       await loadSettings();

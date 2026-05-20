@@ -1,6 +1,6 @@
 import { SHELL_CHROME } from "@shared/shell-chrome";
 
-export const platform = window.api.platform;
+export const platform = window.api.window.platform;
 export const isDarwin = platform === "darwin";
 export const isWin32 = platform === "win32";
 export const isLinux = platform === "linux";

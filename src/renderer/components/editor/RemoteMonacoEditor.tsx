@@ -148,7 +148,7 @@ export function RemoteMonacoEditor({
     if (!ed) return;
     try {
       const text = ed.getValue();
-      await window.api.sftpWriteFileText(connectionId, remotePath, text);
+      await window.api.sftp.writeFileText(connectionId, remotePath, text);
       addToast(t("editor.savedToRemote"), "success");
       onSaved();
     } catch (e: unknown) {

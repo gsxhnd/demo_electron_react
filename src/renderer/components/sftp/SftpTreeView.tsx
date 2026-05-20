@@ -104,7 +104,7 @@ export function SftpTreeView({
       if (loadedChildren.has(dirPath) || loadingPaths.has(dirPath)) return;
       setLoadingPaths((prev) => new Set(prev).add(dirPath));
       try {
-        const list = (await window.api.sftpReaddir(
+        const list = (await window.api.sftp.readdir(
           connectionId,
           dirPath,
         )) as SftpListEntry[];

@@ -105,7 +105,7 @@ export function AppMenubar() {
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
-            onClick={() => window.api.close()}
+            onClick={() => window.api.window.close()}
             variant="destructive"
           >
             <LogOutIcon />
