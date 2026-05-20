@@ -14,7 +14,7 @@ permissions:
 
 env:
   # electron@42 requires Node >= 22.12 (see package-lock engines)
-  NODE_VERSION: "22"
+  NODE_VERSION: "24"
   CI: true
   # Skip macOS code signing in CI (no Apple Developer cert on runners)
   CSC_IDENTITY_AUTO_DISCOVERY: false
@@ -97,9 +97,8 @@ jobs:
       - name: Build Vite bundles (main, preload, renderer)
         run: npm run build
 
-      # package only (no MakerZIP) — avoids zip inside GitHub's artifact zip (double unzip)
-      - name: Package app with Electron Forge
-        run: npm run package
+      - name: Make distributable ZIP (Electron Forge)
+        run: npm run make
 
       - name: List out/ (tree)
         if: matrix.platform != 'win32'
@@ -117,7 +116,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Puck-${{ matrix.platform }}-${{ runner.arch }}
-          # Packager output: out/Puck-<platform>-<arch>/ (puck.exe, Puck.app, etc.)
-          path: out/Puck-*/
+          path: out/make/**/*.zip
           compression-level: 0
           if-no-files-found: error
