@@ -1,6 +1,6 @@
 import { NavLink, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Folder, LayoutDashboard, MonitorPlay, Plug, Search, Server, TerminalSquare } from 'lucide-react'
+import { Folder, Search, Server, TerminalSquare } from 'lucide-react'
 import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '@renderer/store'
 import { Button } from '@renderer/components/ui/button'
@@ -49,34 +49,13 @@ export function PrimarySidebar() {
   )
 
   const renderDashboard = () => (
-    <>
-      <div className={styles.group}>
-        <div className={styles.groupTitle}>{t('workbench.navigation')}</div>
-        <NavLink to="/" end className={({ isActive }) => linkClass(isActive)}>
-          <LayoutDashboard size={14} />
-          {t('workbench.dashboard')}
-        </NavLink>
-        <NavLink to="/connections" className={({ isActive }) => linkClass(isActive)}>
-          <Plug size={14} />
-          {t('workbench.connections')}
-        </NavLink>
-        <NavLink to="/sessions" className={() => linkClass(location.pathname.startsWith('/sessions') || location.pathname.startsWith('/session/'))}>
-          <MonitorPlay size={14} />
-          {t('workbench.sessions')}
-        </NavLink>
-        <NavLink to="/files" className={({ isActive }) => linkClass(isActive)}>
-          <Folder size={14} />
-          {t('workbench.files')}
-        </NavLink>
-      </div>
-      <div className={styles.group}>
-        <div className={styles.groupTitle}>{t('welcome.quickConnect')}</div>
-        <Button variant="ghost" size="sm" className={styles.action} onClick={() => navigate('/local-terminal')}>
-          <TerminalSquare size={14} />
-          {t('welcome.localTerminal')}
-        </Button>
-      </div>
-    </>
+    <div className={styles.group}>
+      <div className={styles.groupTitle}>{t('welcome.quickConnect')}</div>
+      <Button variant="ghost" size="sm" className={styles.action} onClick={() => navigate('/local-terminal')}>
+        <TerminalSquare size={14} />
+        {t('welcome.localTerminal')}
+      </Button>
+    </div>
   )
 
   const renderConnections = () => (
