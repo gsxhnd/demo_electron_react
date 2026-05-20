@@ -126,22 +126,34 @@ npm run build:renderer # Build only renderer process
 npm run make           # Build + package with electron-forge
 npm run publish        # Build + publish GitHub release (draft)
 npm run typecheck      # tsc --noEmit (root tsconfig.json — covers all processes)
-npm run lint           # FAILS — no ESLint config exists in the repo
+npm run lint           # ESLint check — eslint.config.mjs configured with separate rules for main/preload/shared/renderer
 ```
 
 ## Build Verification
 
-Always run `npm run build` after changes — it catches type errors, import issues, and bundling failures across all three processes. `npm run typecheck` for strict type checks. No test suite exists.
+Always run `npm run build` after changes — it catches type errors, import issues, and bundling failures across all three processes. `npm run typecheck` for strict type checks (enabled: `strict: true` in root tsconfig).
+
+### Quality Tooling
+
+- **TypeScript**: Strict mode enabled; separate tsconfigs per process. `npm run typecheck` validates all.
+- **ESLint**: Fully configured (eslint.config.mjs) with separate rules for main/preload/shared vs renderer; React hooks + refresh plugins active.
+- **Prettier**: Enabled with `prettier-plugin-tailwindcss` integration.
+- **Tests**: No test framework exists. Manual or integration tests should be added before v1.
+- **CI/CD**: GitHub Actions workflow runs typecheck + build on version tags; multi-platform builds (Linux/macOS/Windows).
+
+### Documentation & Standards
+
+Code style, naming conventions, IPC flow patterns, component architecture, and security guidelines are documented in [docs/dev/07-development-standards.md](docs/dev/07-development-standards.md) (in Chinese). [docs/dev/](docs/dev/) contains comprehensive technical documentation.
 
 ## Key Patterns
 
 - **IPC flow**: Renderer calls `window.api.*` → preload `api/` → `ipcMain.handle` → main process handlers.
 - **Adding a feature** requires:
   1. `src/shared/ipc.ts` — add channel constant
-  2. `src/main/handlers/` or `src/main/` — add handler and register in `src/main/index.ts`
+  2. `src/main/handlers/` or `src/main/` — add handler and register in `src/main/index.ts` (handler files export `register*Handlers()` functions called at startup)
   3. `src/preload/api/` — add API module and wire into `src/preload/api/index.ts`
   4. `src/renderer/store/index.ts` — add state/action as needed
-- **State management**: Zustand store; actions call `window.api.*`.
+- **State management**: Zustand store with domain slices (`createSettingsSlice`, `createNavigationSlice`, `createSessionSlice`, `createNotificationSlice`, `createUiSlice`). Actions call `window.api.*` which trigger main process handlers via IPC.
 - **Routing**: `HashRouter` — routes defined in `src/renderer/routes.tsx`. Settings is a Dialog, not a route.
 - **Path aliases**: `@shared/*` → `src/shared/*`, `@renderer/*` → `src/renderer/*` (vite configs + tsconfig).
 - **Per-process tsconfig**: `tsconfig.main.json`, `tsconfig.preload.json`, `tsconfig.renderer.json` all extend root `tsconfig.json`. `npm run typecheck` uses root and covers all three.
