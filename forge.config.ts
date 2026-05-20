@@ -3,6 +3,7 @@ import { MakerZIP } from "@electron-forge/maker-zip";
 import { join } from "path";
 import { PACKAGER_IGNORE } from "./forge/packager-ignore";
 
+/* eslint-disable-next-line */
 const iconPath = join(__dirname, "assets", "icon");
 
 const config: ForgeConfig = {
