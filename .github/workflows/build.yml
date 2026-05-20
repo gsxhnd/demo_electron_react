@@ -31,7 +31,8 @@ jobs:
             platform: linux
           - os: macos-latest
             platform: darwin
-          - os: windows-latest
+          # windows-latest now ships VS 2026 (v18); @electron/rebuild@3 node-gyp only supports up to VS 2022
+          - os: windows-2022
             platform: win32
       fail-fast: false
 
@@ -64,12 +65,22 @@ jobs:
             libxcomposite-dev libxdamage-dev libxrandr-dev libxshmfence-dev \
             build-essential
 
-      - name: Configure MSVC for native modules (Windows)
+      - name: Enable long paths (Windows)
         if: matrix.platform == 'win32'
         shell: pwsh
         run: |
-          echo "GYP_MSVS_VERSION=2022" >> $env:GITHUB_ENV
-          echo "npm_config_msvs_version=2022" >> $env:GITHUB_ENV
+          New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `
+            -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+
+      - name: Configure MSVC for native modules (Windows)
+        if: matrix.platform == 'win32'
+        shell: pwsh
+        env:
+          GYP_MSVS_VERSION: "2022"
+          npm_config_msvs_version: "2022"
+        run: |
+          echo "GYP_MSVS_VERSION=$env:GYP_MSVS_VERSION" >> $env:GITHUB_ENV
+          echo "npm_config_msvs_version=$env:npm_config_msvs_version" >> $env:GITHUB_ENV
 
       - name: Cache Electron download
         uses: actions/cache@v4
@@ -81,7 +92,7 @@ jobs:
             electron-${{ runner.os }}-
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       - name: Typecheck
         run: npm run typecheck
@@ -89,13 +100,27 @@ jobs:
       - name: Build Vite bundles (main, preload, renderer)
         run: npm run build
 
-      - name: Package with Electron Forge
-        run: npm run make
+      # package only (no MakerZIP) — avoids zip inside GitHub's artifact zip (double unzip)
+      - name: Package app with Electron Forge
+        run: npm run package
+
+      - name: List out/ (tree)
+        if: matrix.platform != 'win32'
+        run: |
+          if ! command -v tree >/dev/null 2>&1; then
+            if [ "${{ matrix.platform }}" = "linux" ]; then
+              sudo apt-get install -y tree
+            else
+              brew install tree
+            fi
+          fi
+          tree -a --dirsfirst -h --du out
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Puck-${{ matrix.platform }}-${{ runner.arch }}
-          path: |
-            out/make/**/*
+          # Packager output: out/Puck-<platform>-<arch>/ (puck.exe, Puck.app, etc.)
+          path: out/Puck-*/
+          compression-level: 0
           if-no-files-found: error

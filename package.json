@@ -21,6 +21,7 @@
     "build:renderer": "vite build --config vite.renderer.config.ts",
     "build": "npm run build:main && npm run build:preload && npm run build:renderer",
     "electron": "electron .",
+    "package": "electron-forge package",
     "make": "electron-forge make",
     "publish": "electron-forge publish",
     "lint": "echo 'No linter configured yet — install eslint and add eslint.config.js'",
