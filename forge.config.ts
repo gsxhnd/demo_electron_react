@@ -1,6 +1,7 @@
 import type { ForgeConfig } from "@electron-forge/shared-types";
 import { MakerZIP } from "@electron-forge/maker-zip";
 import { join } from "path";
+import { PACKAGER_IGNORE } from "./forge/packager-ignore";
 
 const iconPath = join(__dirname, "assets", "icon");
 
@@ -10,7 +11,7 @@ const config: ForgeConfig = {
     executableName: "puck",
     asar: false,
     prune: true,
-    appVersion: "v0.0.1-phase-260520",
+    appVersion: "0.0.1",
     appBundleId: "xyz.gsxhnd.puck",
     appCopyright: `Copyright © ${new Date().getFullYear()} Puck contributors`,
     appCategoryType: "public.app-category.developer-tools",
@@ -18,26 +19,7 @@ const config: ForgeConfig = {
       NSMicrophoneUsageDescription: "",
       NSCameraUsageDescription: "",
     },
-    ignore: [
-      /^\/src\//,
-      /^\/\.gitignore$/,
-      /^\/\.github\//,
-      /^\/\.gitattributes$/,
-      /^\/\.agents\//,
-      /^\/docs\//,
-      /^\/extensions\//,
-      /^\/vite\//,
-      /^\/vite\.\w+\.config\.ts$/,
-      /^\/tsconfig\.\w+\.json$/,
-      /^\/tsconfig\.json$/,
-      /^\/forge\.config\.ts$/,
-      /^\/README\.md$/,
-      /^\/LICENSE$/,
-      /^\/AGENTS\.md$/,
-      /^\/components\.json$/,
-      /^\/package-lock\.json$/,
-      /^\/\.env.*$/,
-    ],
+    ignore: PACKAGER_IGNORE,
   },
 
   rebuildConfig: {
