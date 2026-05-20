@@ -11,7 +11,7 @@
 | 03 | [功能地图](03-feature-map.md) | 功能域、能力清单与优先级 |
 | 04 | [系统架构](04-architecture.md) | 三进程模型、IPC、协议适配、状态管理、安全 |
 | 05 | [信息架构](05-information-architecture.md) | 工作台 UI 结构、导航、会话模型、实施计划 |
-| 06 | [协议能力](06-protocol-capabilities.md) | SSH、终端、FTP/SFTP、WebDAV/S3、VNC/RDP、Docker/K8s |
+| 06 | [协议能力](06-protocol-capabilities.md) | SSH、终端、FTP/SFTP、Telnet、Serial Port、WebDAV/S3、VNC/RDP、Docker/K8s |
 | 07 | [开发规范](07-development-standards.md) | 代码风格、命名、组件模式、IPC 流程、安全编码 |
 | 08 | [路线图](08-roadmap.md) | 阶段性交付计划与验收标准 |
 
