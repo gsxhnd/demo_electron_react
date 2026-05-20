@@ -51,10 +51,10 @@ export function registerLocalFilesHandlers() {
         return result;
       } catch (err) {
         throw new Error(
-          `Failed to read directory: ${err instanceof Error ? err.message : String(err)}`,
+          `Failed to read directory: ${err instanceof Error ? err.message : String(err)}`
         );
       }
-    },
+    }
   );
 
   /**
@@ -79,7 +79,7 @@ export function registerLocalFilesHandlers() {
       };
     } catch (err) {
       throw new Error(
-        `Failed to stat file: ${err instanceof Error ? err.message : String(err)}`,
+        `Failed to stat file: ${err instanceof Error ? err.message : String(err)}`
       );
     }
   });
@@ -97,7 +97,7 @@ export function registerLocalFilesHandlers() {
       await fs.mkdir(dirPath, { recursive: true });
     } catch (err) {
       throw new Error(
-        `Failed to create directory: ${err instanceof Error ? err.message : String(err)}`,
+        `Failed to create directory: ${err instanceof Error ? err.message : String(err)}`
       );
     }
   });
@@ -115,7 +115,7 @@ export function registerLocalFilesHandlers() {
       await fs.rmdir(dirPath);
     } catch (err) {
       throw new Error(
-        `Failed to remove directory: ${err instanceof Error ? err.message : String(err)}`,
+        `Failed to remove directory: ${err instanceof Error ? err.message : String(err)}`
       );
     }
   });
@@ -135,10 +135,10 @@ export function registerLocalFilesHandlers() {
         await fs.unlink(filePath);
       } catch (err) {
         throw new Error(
-          `Failed to delete file: ${err instanceof Error ? err.message : String(err)}`,
+          `Failed to delete file: ${err instanceof Error ? err.message : String(err)}`
         );
       }
-    },
+    }
   );
 
   /**
@@ -156,9 +156,9 @@ export function registerLocalFilesHandlers() {
         await fs.rename(oldPath, newPath);
       } catch (err) {
         throw new Error(
-          `Failed to rename: ${err instanceof Error ? err.message : String(err)}`,
+          `Failed to rename: ${err instanceof Error ? err.message : String(err)}`
         );
       }
-    },
+    }
   );
 }

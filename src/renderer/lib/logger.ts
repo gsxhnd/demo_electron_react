@@ -7,7 +7,7 @@ function write(
   module: string,
   message: unknown,
   meta?: LogMeta,
-  stack?: string,
+  stack?: string
 ): void {
   const text = message instanceof Error ? message.message : String(message);
   const errorStack =

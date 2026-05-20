@@ -68,25 +68,26 @@ Windows / Linux:
 ```
 
 Win/Linux window controls (minimize/maximize/close) live in the **rightmost visible panel's header**:
+
 - SecondPanel open → controls in SecondPanel header
 - SecondPanel closed → controls in MainHeader
 
 ### Shell Components
 
-| Component | File | Description |
-|-----------|------|-------------|
+| Component            | File                                      | Description                                                                                                                    |
+| -------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `PrimaryPanelHeader` | `components/shell/PrimaryPanelHeader.tsx` | macOS: traffic-light space + collapse toggle. Win/Linux: AppMenubar + collapse toggle. Collapsed: just expand toggle centered. |
-| `MainHeader` | `components/shell/MainHeader.tsx` | Title + command palette + SecondPanel toggle. Win/Linux: window controls when SecondPanel is closed. |
-| `AppMenubar` | `components/shell/AppMenubar.tsx` | Win/Linux only. shadcn Menubar (File/Edit/View/Help). |
-| `WinControlButtons` | `components/shell/WinControlButtons.tsx` | Shared minimize/maximize/close buttons for Win/Linux. Used by MainHeader and SecondPanel. |
-| `ActivityBar` | `components/shell/ActivityBar.tsx` | Always icon-only mode (fixed narrow width). Settings gear at bottom opens SettingsDialog. |
-| `PrimarySidebar` | `components/shell/PrimarySidebar.tsx` | 248px context-aware sidebar. Hidden when collapsed. |
-| `SecondPanel` | `components/shell/SecondPanel.tsx` | Optional right panel (280px). Has its own header with close button + Win/Linux window controls. |
-| `SecondPanelToggle` | `components/shell/SecondPanelToggle.tsx` | Button in MainHeader to toggle SecondPanel. |
-| `SessionTabs` | `components/shell/SessionTabs.tsx` | Horizontal tab bar in Main Panel, shown on all routes except dashboard. |
-| `PanelContainer` | `components/shell/PanelContainer.tsx` | Thin flex wrapper around the routed view. |
-| `StatusBar` | `components/shell/StatusBar.tsx` | 28px footer spanning full width. |
-| `SettingsDialog` | `components/settings/SettingsDialog.tsx` | Centered modal dialog wrapping SettingsView. |
+| `MainHeader`         | `components/shell/MainHeader.tsx`         | Title + command palette + SecondPanel toggle. Win/Linux: window controls when SecondPanel is closed.                           |
+| `AppMenubar`         | `components/shell/AppMenubar.tsx`         | Win/Linux only. shadcn Menubar (File/Edit/View/Help).                                                                          |
+| `WinControlButtons`  | `components/shell/WinControlButtons.tsx`  | Shared minimize/maximize/close buttons for Win/Linux. Used by MainHeader and SecondPanel.                                      |
+| `ActivityBar`        | `components/shell/ActivityBar.tsx`        | Always icon-only mode (fixed narrow width). Settings gear at bottom opens SettingsDialog.                                      |
+| `PrimarySidebar`     | `components/shell/PrimarySidebar.tsx`     | 248px context-aware sidebar. Hidden when collapsed.                                                                            |
+| `SecondPanel`        | `components/shell/SecondPanel.tsx`        | Optional right panel (280px). Has its own header with close button + Win/Linux window controls.                                |
+| `SecondPanelToggle`  | `components/shell/SecondPanelToggle.tsx`  | Button in MainHeader to toggle SecondPanel.                                                                                    |
+| `SessionTabs`        | `components/shell/SessionTabs.tsx`        | Horizontal tab bar in Main Panel, shown on all routes except dashboard.                                                        |
+| `PanelContainer`     | `components/shell/PanelContainer.tsx`     | Thin flex wrapper around the routed view.                                                                                      |
+| `StatusBar`          | `components/shell/StatusBar.tsx`          | 28px footer spanning full width.                                                                                               |
+| `SettingsDialog`     | `components/settings/SettingsDialog.tsx`  | Centered modal dialog wrapping SettingsView.                                                                                   |
 
 ### Primary Panel
 

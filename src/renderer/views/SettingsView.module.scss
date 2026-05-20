@@ -17,7 +17,11 @@
   width: 220px;
   flex-shrink: 0;
   border-right: 1px solid var(--color-border);
-  background: color-mix(in oklab, var(--color-sidebar) 92%, var(--color-background));
+  background: color-mix(
+    in oklab,
+    var(--color-sidebar) 92%,
+    var(--color-background)
+  );
   overflow: auto;
   padding: 1.25rem 0.75rem;
   display: flex;
@@ -72,7 +76,9 @@
   border-radius: 7px;
   background: color-mix(in oklab, var(--color-muted) 50%, transparent);
   flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
 
   svg {
     width: 1rem;
@@ -85,7 +91,8 @@
   color: var(--color-foreground);
   font-weight: 500;
   background: color-mix(in oklab, var(--color-primary) 12%, var(--color-muted));
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-primary) 22%, var(--color-border));
+  box-shadow: 0 0 0 1px
+    color-mix(in oklab, var(--color-primary) 22%, var(--color-border));
 
   &::before {
     content: "";
@@ -175,7 +182,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.875rem 0;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--color-border) 70%, transparent);
 
   &:last-child {
     border-bottom: none;
@@ -206,7 +214,8 @@
   background: color-mix(in oklab, var(--color-muted) 55%, transparent);
   border: 1px solid var(--color-border);
   border-radius: 7px;
-  box-shadow: 0 1px 0 color-mix(in oklab, var(--color-foreground) 6%, transparent);
+  box-shadow: 0 1px 0
+    color-mix(in oklab, var(--color-foreground) 6%, transparent);
   white-space: nowrap;
 }
 

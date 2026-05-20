@@ -1,9 +1,4 @@
-import {
-  ArrowUp,
-  FolderPlus,
-  RefreshCw,
-  Loader2,
-} from "lucide-react";
+import { ArrowUp, FolderPlus, RefreshCw, Loader2 } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { formatSize, formatDate } from "../../lib/sftp/format";
@@ -42,9 +37,7 @@ export function LocalFilesPane({
   return (
     <section className={styles.pane}>
       <header className={styles.paneHeader}>
-        <span className={styles.paneTitle}>
-          {t("workbench.localFiles")}
-        </span>
+        <span className={styles.paneTitle}>{t("workbench.localFiles")}</span>
         <span className={styles.path}>{state.localCwd}</span>
       </header>
 
@@ -96,11 +89,7 @@ export function LocalFilesPane({
             }}
             autoFocus
           />
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={onNewFolder}
-          >
+          <Button size="sm" variant="secondary" onClick={onNewFolder}>
             {t("workbench.create")}
           </Button>
         </div>
@@ -108,15 +97,11 @@ export function LocalFilesPane({
 
       <div className={styles.fileList}>
         {state.localLoading ? (
-          <div className={styles.centerMessage}>
-            {t("workbench.loading")}
-          </div>
+          <div className={styles.centerMessage}>{t("workbench.loading")}</div>
         ) : state.localError ? (
           <div className={styles.errorMessage}>{state.localError}</div>
         ) : state.localEntries.length === 0 ? (
-          <div className={styles.centerMessage}>
-            {t("workbench.noFiles")}
-          </div>
+          <div className={styles.centerMessage}>{t("workbench.noFiles")}</div>
         ) : (
           state.localEntries.map((entry) => (
             <div key={entry.path} className={styles.fileRow}>
@@ -125,9 +110,7 @@ export function LocalFilesPane({
                 size="sm"
                 className={styles.fileNameBtn}
                 onClick={() =>
-                  entry.isDirectory
-                    ? onNavigate(entry.path)
-                    : undefined
+                  entry.isDirectory ? onNavigate(entry.path) : undefined
                 }
                 title={entry.name}
               >
@@ -136,9 +119,7 @@ export function LocalFilesPane({
                 </span>
                 <span className={styles.fileName}>{entry.name}</span>
               </Button>
-              <span className={styles.fileMeta}>
-                {formatSize(entry.size)}
-              </span>
+              <span className={styles.fileMeta}>{formatSize(entry.size)}</span>
               <span className={styles.fileMeta}>
                 {formatDate(entry.mtimeMs)}
               </span>

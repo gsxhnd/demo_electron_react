@@ -14,25 +14,24 @@ import styles from "./LocalTerminalView.module.scss";
 
 export function LocalTerminalView() {
   const { t } = useTranslation();
-  const { settings, addToast } = useAppStore(useShallow((s) => ({ settings: s.settings, addToast: s.addToast })));
+  const { settings, addToast } = useAppStore(
+    useShallow((s) => ({ settings: s.settings, addToast: s.addToast }))
+  );
   const term = settings?.terminal;
   /** 递增 key 以在 PTY 退出后强制重新挂载 `XtermPane`，从而再次调用 `ptyLocalCreate`。 */
   const [terminalKey, setTerminalKey] = useState(0);
-  const [localExited, setLocalExited] = useState(false)
+  const [localExited, setLocalExited] = useState(false);
 
   const spawnNewLocalShell = useCallback(() => {
-    setLocalExited(false)
-    setTerminalKey((k) => k + 1)
-    addToast(t("localTerminal.shellRestarted"), "success")
-  }, [addToast, t])
+    setLocalExited(false);
+    setTerminalKey((k) => k + 1);
+    addToast(t("localTerminal.shellRestarted"), "success");
+  }, [addToast, t]);
 
-  const handleTerminalExit = useCallback(
-    () => {
-      setLocalExited(true)
-      addToast(t("localTerminal.exitedHint"), "info")
-    },
-    [addToast, t],
-  );
+  const handleTerminalExit = useCallback(() => {
+    setLocalExited(true);
+    addToast(t("localTerminal.exitedHint"), "info");
+  }, [addToast, t]);
 
   return (
     <div className={styles.wrap}>

@@ -4,7 +4,7 @@ import type { AppStoreCreator, NotificationSlice } from "./types";
 let toastCounter = 0;
 
 export const createNotificationSlice: AppStoreCreator<NotificationSlice> = (
-  set,
+  set
 ) => ({
   toasts: [],
   notifications: [],
@@ -48,7 +48,7 @@ export const createNotificationSlice: AppStoreCreator<NotificationSlice> = (
   markNotificationsRead: () => {
     set((state) => ({
       notifications: state.notifications.map((n) =>
-        n.read ? n : { ...n, read: true },
+        n.read ? n : { ...n, read: true }
       ),
     }));
   },

@@ -32,22 +32,29 @@ import styles from "./WorkbenchLayout.module.scss";
 
 export function WorkbenchLayout() {
   const location = useLocation();
-  const { primaryPanelOpen, secondPanelOpen, setSecondPanelOpen, settings, updateSettings } = useAppStore(
+  const {
+    primaryPanelOpen,
+    secondPanelOpen,
+    setSecondPanelOpen,
+    settings,
+    updateSettings,
+  } = useAppStore(
     useShallow((s) => ({
       primaryPanelOpen: s.primaryPanelOpen,
       secondPanelOpen: s.secondPanelOpen,
       setSecondPanelOpen: s.setSecondPanelOpen,
       settings: s.settings,
       updateSettings: s.updateSettings,
-    })),
+    }))
   );
-  const showSessionTabs = location.pathname !== "/" && location.pathname !== "/connections";
+  const showSessionTabs =
+    location.pathname !== "/" && location.pathname !== "/connections";
   const primaryPanelRef = usePanelRef();
   const secondPanelRef = usePanelRef();
 
   const defaultLayout = useMemo(
     () => loadWorkbenchPanelLayout() ?? DEFAULT_WORKBENCH_LAYOUT,
-    [],
+    []
   );
 
   // Keep primary panel collapse in sync with sidebar visibility. Re-run when the

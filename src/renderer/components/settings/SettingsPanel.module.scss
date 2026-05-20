@@ -67,11 +67,17 @@
   border: 1px solid var(--color-border);
   background: color-mix(in oklab, var(--color-muted) 25%, transparent);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 
   &:hover {
     background: color-mix(in oklab, var(--color-muted) 45%, transparent);
-    border-color: color-mix(in oklab, var(--color-primary) 20%, var(--color-border));
+    border-color: color-mix(
+      in oklab,
+      var(--color-primary) 20%,
+      var(--color-border)
+    );
   }
 
   label {
@@ -98,7 +104,8 @@
 .hostFormBlock {
   padding: 1rem 1.125rem;
   border-radius: 10px;
-  border: 1px dashed color-mix(in oklab, var(--color-border) 90%, var(--color-primary));
+  border: 1px dashed
+    color-mix(in oklab, var(--color-border) 90%, var(--color-primary));
   background: color-mix(in oklab, var(--color-muted) 22%, transparent);
 }
 
@@ -117,11 +124,17 @@
   border-radius: 9px;
   border: 1px solid var(--color-border);
   background: color-mix(in oklab, var(--color-card) 80%, var(--color-muted));
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     background: color-mix(in oklab, var(--color-muted) 40%, var(--color-card));
-    border-color: color-mix(in oklab, var(--color-primary) 18%, var(--color-border));
+    border-color: color-mix(
+      in oklab,
+      var(--color-primary) 18%,
+      var(--color-border)
+    );
   }
 }
 
@@ -145,7 +158,9 @@
 .hostAddress {
   font-size: 0.75rem;
   color: var(--color-muted-foreground);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   overflow: hidden;
   white-space: nowrap;
 }

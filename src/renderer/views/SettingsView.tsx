@@ -14,7 +14,12 @@ import { EditorSection } from "../components/settings/EditorSection";
 import { HostsSection } from "../components/settings/HostsSection";
 import { SettingsPanel } from "../components/settings/SettingsPanel";
 import { useSettingsDraftState } from "../hooks/settings/useSettingsDraftState";
-import { type SettingsSection, SECTION_META, isDarwin, modKey } from "../components/settings/constants";
+import {
+  type SettingsSection,
+  SECTION_META,
+  isDarwin,
+  modKey,
+} from "../components/settings/constants";
 import { SettingsNav, type NavEntry } from "../components/settings/SettingsNav";
 import styles from "./SettingsView.module.scss";
 
@@ -34,7 +39,8 @@ function ShortcutRow({ label, shortcut }: ShortcutEntry) {
 
 export function SettingsView() {
   const { t } = useTranslation();
-  const [activeSection, setActiveSection] = useState<SettingsSection>("appearance");
+  const [activeSection, setActiveSection] =
+    useState<SettingsSection>("appearance");
 
   const {
     settings,
@@ -68,7 +74,7 @@ export function SettingsView() {
       authBadgePassword: t("settings.authBadgePassword"),
       authBadgeKey: t("settings.authBadgeKey"),
     }),
-    [t],
+    [t]
   );
 
   const terminalLabels = useMemo(
@@ -83,7 +89,7 @@ export function SettingsView() {
       windowsShell: t("settings.windowsShell"),
       save: t("settings.saveTerminal"),
     }),
-    [t],
+    [t]
   );
 
   const editorLabels = useMemo(
@@ -94,7 +100,7 @@ export function SettingsView() {
       minimap: t("settings.editorMinimap"),
       save: t("settings.saveEditor"),
     }),
-    [t],
+    [t]
   );
 
   const shortcuts = useMemo<ShortcutEntry[]>(
@@ -109,7 +115,7 @@ export function SettingsView() {
       { label: t("nav.localShell"), shortcut: `${modKey}2` },
       { label: t("nav.settings"), shortcut: `${modKey},` },
     ],
-    [t],
+    [t]
   );
 
   const navEntries = useMemo<NavEntry[]>(
@@ -120,7 +126,7 @@ export function SettingsView() {
       { id: "hosts", label: t("settings.remoteHosts"), Icon: NetworkIcon },
       { id: "shortcuts", label: t("settings.shortcuts"), Icon: KeyboardIcon },
     ],
-    [t],
+    [t]
   );
 
   const sectionMeta = SECTION_META[activeSection];

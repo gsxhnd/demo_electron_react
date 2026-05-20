@@ -14,7 +14,7 @@ function consoleFormat(): winston.Logform.Format {
       const prefix = module ? `[${module}]` : "";
       const stackStr = stack ? `\n${stack}` : "";
       return `${timestamp} ${level} ${prefix} ${message}${stackStr}`;
-    }),
+    })
   );
 }
 
@@ -22,7 +22,7 @@ function fileFormat(): winston.Logform.Format {
   return winston.format.combine(
     winston.format.timestamp(),
     winston.format.errors({ stack: true }),
-    winston.format.json(),
+    winston.format.json()
   );
 }
 

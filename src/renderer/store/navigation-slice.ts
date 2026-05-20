@@ -2,7 +2,7 @@ import type { AppStoreCreator, NavigationSlice } from "./types";
 
 export const createNavigationSlice: AppStoreCreator<NavigationSlice> = (
   set,
-  get,
+  get
 ) => ({
   currentView: "dashboard",
   previousView: null,

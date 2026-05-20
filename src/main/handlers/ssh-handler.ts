@@ -48,7 +48,7 @@ export function registerSshHandlers() {
       } catch (err) {
         throw err;
       }
-    },
+    }
   );
 
   /**
@@ -63,7 +63,7 @@ export function registerSshHandlers() {
     IPC_CHANNELS.SSH_DISCONNECT,
     (_event, connectionId: string) => {
       disconnectConnection(connectionId);
-    },
+    }
   );
 
   /**
@@ -117,10 +117,10 @@ export function registerSshHandlers() {
             });
 
             resolve();
-          },
+          }
         );
       });
-    },
+    }
   );
 
   /**
@@ -145,7 +145,7 @@ export function registerSshHandlers() {
           ? Buffer.from(data, "utf8")
           : Buffer.from(data);
       conn.shellStream.write(buf);
-    },
+    }
   );
 
   /**
@@ -171,6 +171,6 @@ export function registerSshHandlers() {
       } catch {
         /* 忽略resize错误 | Ignore resize errors */
       }
-    },
+    }
   );
 }

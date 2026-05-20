@@ -8,7 +8,11 @@ interface SettingsPanelProps {
   className?: string;
 }
 
-export function SettingsPanel({ children, footer, className }: SettingsPanelProps) {
+export function SettingsPanel({
+  children,
+  footer,
+  className,
+}: SettingsPanelProps) {
   return (
     <section className={cn(styles.panel, className)}>
       <div className={styles.body}>{children}</div>

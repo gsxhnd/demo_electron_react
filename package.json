@@ -24,7 +24,10 @@
     "package": "electron-forge package",
     "make": "electron-forge make",
     "publish": "electron-forge publish",
-    "lint": "echo 'No linter configured yet — install eslint and add eslint.config.js'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -32,6 +35,8 @@
     "ssh2": "^1.17.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "typescript-eslint": "^8.57.1",
     "update-electron-app": "^3.2.0",
     "winston": "^3.19.0",
     "@base-ui/react": "^1.5.0",
@@ -42,6 +47,12 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "eslint": "^10.4.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.1",
+    "prettier-plugin-tailwindcss": "^0.8.0",
     "i18next": "^26.2.0",
     "lucide-react": "^1.16.0",
     "monaco-editor": "^0.55.1",

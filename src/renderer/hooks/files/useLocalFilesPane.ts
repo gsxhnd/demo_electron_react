@@ -20,10 +20,12 @@ const initialState: FilesState = {
 
 export function useLocalFilesPane() {
   const { t } = useTranslation();
-  const { addToast } = useAppStore(useShallow((s) => ({ addToast: s.addToast })));
+  const { addToast } = useAppStore(
+    useShallow((s) => ({ addToast: s.addToast }))
+  );
   const [state, setState] = useReducer(
     (s: FilesState, a: Partial<FilesState>) => ({ ...s, ...a }),
-    initialState,
+    initialState
   );
 
   const [newFolderName, setNewFolderName] = useState("");
@@ -46,14 +48,14 @@ export function useLocalFilesPane() {
         setState({ localLoading: false, localError: msg });
       }
     },
-    [addToast, t],
+    [addToast, t]
   );
 
   const handleNavigateLocal = useCallback(
     (path: string) => {
       void loadLocalDirectory(path);
     },
-    [loadLocalDirectory],
+    [loadLocalDirectory]
   );
 
   const handleUpLocal = useCallback(() => {
@@ -101,7 +103,7 @@ export function useLocalFilesPane() {
         addToast(msg, "error");
       }
     },
-    [state.localCwd, addToast, t, loadLocalDirectory],
+    [state.localCwd, addToast, t, loadLocalDirectory]
   );
 
   useEffect(() => {

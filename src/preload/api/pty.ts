@@ -19,8 +19,12 @@ export const ptyApi = {
    * Returns { sessionId }
    * Arguments: Optional config { cwd?, cols?, rows?, shell? }
    */
-  create: (opts?: { cwd?: string; cols?: number; rows?: number; shell?: "powershell" | "cmd" | "wsl" }) =>
-    ipcRenderer.invoke(IPC_CHANNELS.PTY_LOCAL_CREATE, opts),
+  create: (opts?: {
+    cwd?: string;
+    cols?: number;
+    rows?: number;
+    shell?: "powershell" | "cmd" | "wsl";
+  }) => ipcRenderer.invoke(IPC_CHANNELS.PTY_LOCAL_CREATE, opts),
 
   /**
    * 向PTY会话写入数据
@@ -53,7 +57,7 @@ export const ptyApi = {
   onData: (cb: (payload: { sessionId: string; data: Uint8Array }) => void) => {
     const fn = (
       _: Electron.IpcRendererEvent,
-      payload: { sessionId: string; data: Uint8Array },
+      payload: { sessionId: string; data: Uint8Array }
     ) => cb(payload);
     ipcRenderer.on(IPC_CHANNELS.PTY_LOCAL_DATA, fn);
     return () => {

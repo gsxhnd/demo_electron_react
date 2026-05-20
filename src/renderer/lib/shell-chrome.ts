@@ -7,7 +7,11 @@ export const isLinux = platform === "linux";
 /** Windows or Linux — uses in-window chrome (menubar / win controls) */
 export const isDesktopChrome = !isDarwin;
 
-const chrome = isDarwin ? SHELL_CHROME.darwin : isWin32 ? SHELL_CHROME.win32 : SHELL_CHROME.linux;
+const chrome = isDarwin
+  ? SHELL_CHROME.darwin
+  : isWin32
+    ? SHELL_CHROME.win32
+    : SHELL_CHROME.linux;
 
 export const shellHeaderHeight = chrome.headerHeight;
 export const shellIconSize = chrome.iconSize;

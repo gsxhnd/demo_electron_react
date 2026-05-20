@@ -78,9 +78,7 @@ export function EditorSection({
             <Checkbox
               id="ed-wrap"
               checked={wordWrap}
-              onCheckedChange={(checked) =>
-                onWordWrapChange(checked === true)
-              }
+              onCheckedChange={(checked) => onWordWrapChange(checked === true)}
             />
             <label htmlFor="ed-wrap">{labels.wordWrap}</label>
           </div>

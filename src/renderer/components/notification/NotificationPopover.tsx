@@ -1,14 +1,8 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Bell,
-  CheckCircle2,
-  Info,
-  X,
-  XCircle,
-} from "lucide-react";
+import { Bell, CheckCircle2, Info, X, XCircle } from "lucide-react";
 import type { AppNotification, ToastKind } from "@shared/types";
-import { useShallow } from 'zustand/react/shallow';
+import { useShallow } from "zustand/react/shallow";
 import { useAppStore } from "../../store";
 import { Button } from "../ui/button";
 import {
@@ -25,7 +19,7 @@ import styles from "./NotificationPopover.module.scss";
 function formatNotificationTime(
   createdAt: number,
   locale: string,
-  t: (key: string, opts?: { count?: number }) => string,
+  t: (key: string, opts?: { count?: number }) => string
 ): string {
   const diff = Date.now() - createdAt;
   if (diff < 60_000) return t("workbench.notifications.justNow");
@@ -96,16 +90,23 @@ export function NotificationPopover() {
     removeNotification,
     clearNotifications,
     markNotificationsRead,
-  } = useAppStore(useShallow((s) => ({ notifications: s.notifications, removeNotification: s.removeNotification, clearNotifications: s.clearNotifications, markNotificationsRead: s.markNotificationsRead })));
+  } = useAppStore(
+    useShallow((s) => ({
+      notifications: s.notifications,
+      removeNotification: s.removeNotification,
+      clearNotifications: s.clearNotifications,
+      markNotificationsRead: s.markNotificationsRead,
+    }))
+  );
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
-    [notifications],
+    [notifications]
   );
 
   const sorted = useMemo(
     () => [...notifications].sort((a, b) => b.createdAt - a.createdAt),
-    [notifications],
+    [notifications]
   );
 
   const handleOpenChange = (next: boolean) => {
@@ -131,7 +132,9 @@ export function NotificationPopover() {
             </PopoverTrigger>
           }
         />
-        <TooltipContent side="top">{t("workbench.notifications.open")}</TooltipContent>
+        <TooltipContent side="top">
+          {t("workbench.notifications.open")}
+        </TooltipContent>
       </Tooltip>
 
       <PopoverContent

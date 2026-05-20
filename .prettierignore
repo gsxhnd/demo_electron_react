@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+extensions/
+.agents/
+coverage/
+.pnpm-store/
+
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+docs/
+src/renderer/components/ui/

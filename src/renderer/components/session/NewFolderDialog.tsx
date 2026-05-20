@@ -1,31 +1,40 @@
-import { Button } from '../ui/button'
-import styles from '../../views/SessionView.module.scss'
+import { Button } from "../ui/button";
+import styles from "../../views/SessionView.module.scss";
 
 interface NewFolderDialogProps {
-  value: string
+  value: string;
   labels: {
-    title: string
-    placeholder: string
-    cancel: string
-    add: string
-  }
-  onChange: (value: string) => void
-  onCancel: () => void
-  onSubmit: () => void
+    title: string;
+    placeholder: string;
+    cancel: string;
+    add: string;
+  };
+  onChange: (value: string) => void;
+  onCancel: () => void;
+  onSubmit: () => void;
 }
 
-export function NewFolderDialog({ value, labels, onChange, onCancel, onSubmit }: NewFolderDialogProps) {
+export function NewFolderDialog({
+  value,
+  labels,
+  onChange,
+  onCancel,
+  onSubmit,
+}: NewFolderDialogProps) {
   return (
     <div className={styles.modalOverlay} onClick={onCancel}>
-      <div className={styles.modal} onClick={(event) => event.stopPropagation()}>
+      <div
+        className={styles.modal}
+        onClick={(event) => event.stopPropagation()}
+      >
         <h3 className={styles.modalTitle}>{labels.title}</h3>
         <input
           className={styles.modalInput}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === 'Enter') onSubmit()
-            if (event.key === 'Escape') onCancel()
+            if (event.key === "Enter") onSubmit();
+            if (event.key === "Escape") onCancel();
           }}
           placeholder={labels.placeholder}
           autoFocus
@@ -40,5 +49,5 @@ export function NewFolderDialog({ value, labels, onChange, onCancel, onSubmit }:
         </div>
       </div>
     </div>
-  )
+  );
 }

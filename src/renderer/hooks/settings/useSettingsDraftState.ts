@@ -6,17 +6,23 @@ import type { Language } from "@renderer/i18n/translations";
 
 export function useSettingsDraftState() {
   const { t } = useTranslation();
-  const { settings, loadSettings, updateSettings, addToast, setLanguage, language } =
-    useAppStore(
-      useShallow((s) => ({
-        settings: s.settings,
-        loadSettings: s.loadSettings,
-        updateSettings: s.updateSettings,
-        addToast: s.addToast,
-        setLanguage: s.setLanguage,
-        language: s.language,
-      })),
-    );
+  const {
+    settings,
+    loadSettings,
+    updateSettings,
+    addToast,
+    setLanguage,
+    language,
+  } = useAppStore(
+    useShallow((s) => ({
+      settings: s.settings,
+      loadSettings: s.loadSettings,
+      updateSettings: s.updateSettings,
+      addToast: s.addToast,
+      setLanguage: s.setLanguage,
+      language: s.language,
+    }))
+  );
 
   const [theme, setTheme] = useState(settings?.theme ?? "Standard Dark");
   const [selectedLang, setSelectedLang] = useState<Language>(language);
@@ -66,7 +72,7 @@ export function useSettingsDraftState() {
       setTheme(newTheme);
       void updateSettings({ theme: newTheme });
     },
-    [updateSettings],
+    [updateSettings]
   );
 
   const handleLanguageChange = useCallback(
@@ -75,19 +81,21 @@ export function useSettingsDraftState() {
       void setLanguage(lang);
       addToast(t("settings.languageChanged"), "success");
     },
-    [setLanguage, addToast, t],
+    [setLanguage, addToast, t]
   );
 
   const updateTermField = useCallback(
-    <K extends keyof typeof termValues>(key: K, value: (typeof termValues)[K]) =>
-      setTermValues((prev) => ({ ...prev, [key]: value })),
-    [],
+    <K extends keyof typeof termValues>(
+      key: K,
+      value: (typeof termValues)[K]
+    ) => setTermValues((prev) => ({ ...prev, [key]: value })),
+    []
   );
 
   const updateEdField = useCallback(
     <K extends keyof typeof edValues>(key: K, value: (typeof edValues)[K]) =>
       setEdValues((prev) => ({ ...prev, [key]: value })),
-    [],
+    []
   );
 
   const saveTerminal = useCallback(() => {

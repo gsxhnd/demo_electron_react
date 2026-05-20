@@ -3,8 +3,15 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@renderer/lib/utils";
 import { Button } from "@renderer/components/ui/button";
 import { useAppStore } from "@renderer/store";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@renderer/components/ui/tooltip";
-import { shellHeaderButtonActiveClass, shellHeaderButtonClass } from "@renderer/lib/shell-chrome";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@renderer/components/ui/tooltip";
+import {
+  shellHeaderButtonActiveClass,
+  shellHeaderButtonClass,
+} from "@renderer/lib/shell-chrome";
 
 interface PrimaryPanelToggleProps {
   className?: string;
@@ -33,7 +40,7 @@ export function PrimaryPanelToggle({
             className={cn(
               shellHeaderButtonClass,
               primaryPanelOpen && shellHeaderButtonActiveClass,
-              className,
+              className
             )}
             onClick={togglePrimaryPanel}
             aria-pressed={primaryPanelOpen}

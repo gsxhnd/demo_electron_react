@@ -4,7 +4,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Maximize2, Minus, Square, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@renderer/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@renderer/components/ui/tooltip";
 
 const controlWidth = "w-[var(--shell-win-control-width)]";
 
@@ -49,7 +53,9 @@ export function WinControls() {
               type="button"
               onClick={() => window.api.maximize()}
               className={`${btnClass} hover:bg-[color-mix(in_oklab,var(--color-shell-header-foreground)_10%,transparent)] hover:text-[var(--color-shell-header-foreground)]`}
-              aria-label={isMaximized ? t("titleBar.restore") : t("titleBar.maximize")}
+              aria-label={
+                isMaximized ? t("titleBar.restore") : t("titleBar.maximize")
+              }
             >
               {isMaximized ? (
                 <Square size={12} strokeWidth={1.5} />

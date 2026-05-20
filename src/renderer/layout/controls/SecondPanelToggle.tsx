@@ -1,11 +1,18 @@
 import { PanelRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@renderer/lib/utils";
-import { useShallow } from 'zustand/react/shallow';
+import { useShallow } from "zustand/react/shallow";
 import { useAppStore } from "@renderer/store";
 import { Button } from "@renderer/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@renderer/components/ui/tooltip";
-import { shellHeaderButtonActiveClass, shellHeaderButtonClass } from "@renderer/lib/shell-chrome";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@renderer/components/ui/tooltip";
+import {
+  shellHeaderButtonActiveClass,
+  shellHeaderButtonClass,
+} from "@renderer/lib/shell-chrome";
 
 interface SecondPanelToggleProps {
   className?: string;
@@ -18,7 +25,10 @@ export function SecondPanelToggle({
 }: SecondPanelToggleProps) {
   const { t } = useTranslation();
   const { secondPanelOpen, toggleSecondPanel } = useAppStore(
-    useShallow((s) => ({ secondPanelOpen: s.secondPanelOpen, toggleSecondPanel: s.toggleSecondPanel })),
+    useShallow((s) => ({
+      secondPanelOpen: s.secondPanelOpen,
+      toggleSecondPanel: s.toggleSecondPanel,
+    }))
   );
 
   return (
@@ -31,7 +41,7 @@ export function SecondPanelToggle({
             className={cn(
               shellHeaderButtonClass,
               secondPanelOpen && shellHeaderButtonActiveClass,
-              className,
+              className
             )}
             onClick={() => toggleSecondPanel()}
             aria-pressed={secondPanelOpen}
@@ -41,7 +51,9 @@ export function SecondPanelToggle({
           </Button>
         }
       />
-      <TooltipContent side="bottom">{t("workbench.secondPanelToggleHint")}</TooltipContent>
+      <TooltipContent side="bottom">
+        {t("workbench.secondPanelToggleHint")}
+      </TooltipContent>
     </Tooltip>
   );
 }

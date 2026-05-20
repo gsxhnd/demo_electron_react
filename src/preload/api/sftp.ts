@@ -26,7 +26,7 @@ export const sftpApi = {
     ipcRenderer.invoke(
       IPC_CHANNELS.SFTP_READ_FILE_TEXT,
       connectionId,
-      remotePath,
+      remotePath
     ),
 
   /**
@@ -38,7 +38,7 @@ export const sftpApi = {
       IPC_CHANNELS.SFTP_WRITE_FILE_TEXT,
       connectionId,
       remotePath,
-      content,
+      content
     ),
 
   /**
@@ -64,7 +64,7 @@ export const sftpApi = {
       IPC_CHANNELS.SFTP_RENAME,
       connectionId,
       oldPath,
-      newPath,
+      newPath
     ),
 
   /**
@@ -88,13 +88,13 @@ export const sftpApi = {
   uploadFromLocal: (
     connectionId: string,
     remotePath: string,
-    localPath: string,
+    localPath: string
   ) =>
     ipcRenderer.invoke(
       IPC_CHANNELS.SFTP_UPLOAD_FROM_LOCAL,
       connectionId,
       remotePath,
-      localPath,
+      localPath
     ),
 
   /**
@@ -104,13 +104,13 @@ export const sftpApi = {
   downloadToLocal: (
     connectionId: string,
     remotePath: string,
-    localPath: string,
+    localPath: string
   ) =>
     ipcRenderer.invoke(
       IPC_CHANNELS.SFTP_DOWNLOAD_TO_LOCAL,
       connectionId,
       remotePath,
-      localPath,
+      localPath
     ),
 
   /**
@@ -130,10 +130,8 @@ export const sftpApi = {
    * Returns function to remove listener
    */
   onTransferProgress: (cb: (payload: SftpTransferProgress) => void) => {
-    const fn = (
-      _: Electron.IpcRendererEvent,
-      payload: SftpTransferProgress,
-    ) => cb(payload);
+    const fn = (_: Electron.IpcRendererEvent, payload: SftpTransferProgress) =>
+      cb(payload);
     ipcRenderer.on(IPC_CHANNELS.SFTP_TRANSFER_PROGRESS, fn);
     return () => {
       ipcRenderer.removeListener(IPC_CHANNELS.SFTP_TRANSFER_PROGRESS, fn);

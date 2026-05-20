@@ -1,4 +1,4 @@
-import type { ThemeName, ThemeTokens } from './types'
+import type { ThemeName, ThemeTokens } from "./types";
 import {
   catppuccinLatte,
   catppuccinMocha,
@@ -7,16 +7,16 @@ import {
   standardDark,
   standardLight,
   tokyoNight,
-} from './themes'
+} from "./themes";
 
 export const THEMES: Record<ThemeName, ThemeTokens> = {
-  'Standard Dark': standardDark,
-  'Standard Light': standardLight,
+  "Standard Dark": standardDark,
+  "Standard Light": standardLight,
   Nord: nord,
-  'Catppuccin Mocha': catppuccinMocha,
-  'Catppuccin Latte': catppuccinLatte,
-  'Tokyo Night': tokyoNight,
+  "Catppuccin Mocha": catppuccinMocha,
+  "Catppuccin Latte": catppuccinLatte,
+  "Tokyo Night": tokyoNight,
   Dracula: dracula,
-}
+};
 
-export const THEME_NAMES = Object.keys(THEMES) as ThemeName[]
+export const THEME_NAMES = Object.keys(THEMES) as ThemeName[];

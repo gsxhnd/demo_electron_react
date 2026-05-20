@@ -53,9 +53,14 @@
   pointer-events: auto;
   padding: 0 0.75rem;
   margin: 0;
-  border: 1px solid color-mix(in oklab, var(--color-shell-header-foreground) 14%, transparent);
+  border: 1px solid
+    color-mix(in oklab, var(--color-shell-header-foreground) 14%, transparent);
   border-radius: 6px;
-  background: color-mix(in oklab, var(--color-shell-header-foreground) 7%, transparent);
+  background: color-mix(
+    in oklab,
+    var(--color-shell-header-foreground) 7%,
+    transparent
+  );
   cursor: pointer;
   -webkit-app-region: no-drag;
   transition:
@@ -63,12 +68,21 @@
     border-color 0.15s ease;
 
   &:hover {
-    background: color-mix(in oklab, var(--color-shell-header-foreground) 11%, transparent);
-    border-color: color-mix(in oklab, var(--color-shell-header-foreground) 22%, transparent);
+    background: color-mix(
+      in oklab,
+      var(--color-shell-header-foreground) 11%,
+      transparent
+    );
+    border-color: color-mix(
+      in oklab,
+      var(--color-shell-header-foreground) 22%,
+      transparent
+    );
   }
 
   &:focus-visible {
-    outline: 1px solid color-mix(in oklab, var(--color-primary) 80%, transparent);
+    outline: 1px solid
+      color-mix(in oklab, var(--color-primary) 80%, transparent);
     outline-offset: 1px;
   }
 
@@ -93,7 +107,11 @@
   font-size: 12px;
   font-weight: 400;
   line-height: 1;
-  color: color-mix(in oklab, var(--color-shell-header-foreground) 88%, transparent);
+  color: color-mix(
+    in oklab,
+    var(--color-shell-header-foreground) 88%,
+    transparent
+  );
   user-select: none;
 
   .commandCenter[data-active] & {

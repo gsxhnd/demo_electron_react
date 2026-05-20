@@ -1,14 +1,14 @@
-import type { AppSettings, ToastKind } from '@shared/types'
-import { RemoteMonacoEditor } from '../editor/RemoteMonacoEditor'
-import styles from '../../views/SessionView.module.scss'
+import type { AppSettings, ToastKind } from "@shared/types";
+import { RemoteMonacoEditor } from "../editor/RemoteMonacoEditor";
+import styles from "../../views/SessionView.module.scss";
 
 interface SessionEditorPanelProps {
-  editor: { path: string; text: string }
-  ed: NonNullable<AppSettings['editor']>
-  cid: string
-  onClose: () => void
-  onSaved: () => void
-  addToast: (message: string, kind: ToastKind) => void
+  editor: { path: string; text: string };
+  ed: NonNullable<AppSettings["editor"]>;
+  cid: string;
+  onClose: () => void;
+  onSaved: () => void;
+  addToast: (message: string, kind: ToastKind) => void;
 }
 
 export function SessionEditorPanel({
@@ -35,5 +35,5 @@ export function SessionEditorPanel({
         addToast={addToast}
       />
     </div>
-  )
+  );
 }

@@ -31,7 +31,7 @@ export function SessionView() {
         setActiveSessionId: s.setActiveSessionId,
         settings: s.settings,
         addToast: s.addToast,
-      })),
+      }))
     );
 
   const cid = connectionId || "";
@@ -44,7 +44,7 @@ export function SessionView() {
     cid,
     meta,
     getState,
-    rerender,
+    rerender
   );
 
   const refreshDir = useCallback(async () => {
@@ -58,7 +58,7 @@ export function SessionView() {
     } catch (e: unknown) {
       addToast(
         e instanceof Error ? e.message : t("session.sftpListFailed"),
-        "error",
+        "error"
       );
     } finally {
       s.loadingDir = false;

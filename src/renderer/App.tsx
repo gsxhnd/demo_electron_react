@@ -20,14 +20,23 @@ import { platform } from "@renderer/lib/shell-chrome";
 import styles from "./App.module.scss";
 
 function AppContent() {
-  const { loadSettings, language, settings, updateSettings, primaryPanelOpen, setPrimaryPanelOpen } = useAppStore(useShallow((s) => ({
-    loadSettings: s.loadSettings,
-    language: s.language,
-    settings: s.settings,
-    updateSettings: s.updateSettings,
-    primaryPanelOpen: s.primaryPanelOpen,
-    setPrimaryPanelOpen: s.setPrimaryPanelOpen,
-  })));
+  const {
+    loadSettings,
+    language,
+    settings,
+    updateSettings,
+    primaryPanelOpen,
+    setPrimaryPanelOpen,
+  } = useAppStore(
+    useShallow((s) => ({
+      loadSettings: s.loadSettings,
+      language: s.language,
+      settings: s.settings,
+      updateSettings: s.updateSettings,
+      primaryPanelOpen: s.primaryPanelOpen,
+      setPrimaryPanelOpen: s.setPrimaryPanelOpen,
+    }))
+  );
   const location = useLocation();
   const { i18n } = useTranslation();
 
@@ -61,24 +70,35 @@ function AppContent() {
     }
   }, [location.pathname]);
 
-  const handlePrimaryPanelChange = useCallback((open: boolean) => {
-    setPrimaryPanelOpen(open);
-    const s = useAppStore.getState().settings;
-    if (s) {
-      void updateSettings({
-        ...s,
-        panelLayout: { ...s.panelLayout, primaryPanelOpen: open },
-      });
-    }
-  }, [setPrimaryPanelOpen, updateSettings]);
+  const handlePrimaryPanelChange = useCallback(
+    (open: boolean) => {
+      setPrimaryPanelOpen(open);
+      const s = useAppStore.getState().settings;
+      if (s) {
+        void updateSettings({
+          ...s,
+          panelLayout: { ...s.panelLayout, primaryPanelOpen: open },
+        });
+      }
+    },
+    [setPrimaryPanelOpen, updateSettings]
+  );
 
   return (
-    <SidebarProvider open={primaryPanelOpen} onOpenChange={handlePrimaryPanelChange} style={{ display: "contents" }}>
+    <SidebarProvider
+      open={primaryPanelOpen}
+      onOpenChange={handlePrimaryPanelChange}
+      style={{ display: "contents" }}
+    >
       <div className={styles.appContainer} data-platform={platform}>
         <Routes>
           <Route element={<WorkbenchLayout />}>
             {workbenchRoutes.map((route) => (
-              <Route key={route.path} path={route.path} element={route.element} />
+              <Route
+                key={route.path}
+                path={route.path}
+                element={route.element}
+              />
             ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

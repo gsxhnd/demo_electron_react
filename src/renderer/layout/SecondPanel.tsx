@@ -17,20 +17,39 @@ const TAB_ITEMS: {
   icon: typeof Server;
   labelKey: string;
 }[] = [
-  { key: "properties", icon: Server, labelKey: "workbench.inspectorTabProperties" },
-  { key: "transfers", icon: FileUp, labelKey: "workbench.inspectorTabTransfers" },
-  { key: "diagnostics", icon: Bug, labelKey: "workbench.inspectorTabDiagnostics" },
+  {
+    key: "properties",
+    icon: Server,
+    labelKey: "workbench.inspectorTabProperties",
+  },
+  {
+    key: "transfers",
+    icon: FileUp,
+    labelKey: "workbench.inspectorTabTransfers",
+  },
+  {
+    key: "diagnostics",
+    icon: Bug,
+    labelKey: "workbench.inspectorTabDiagnostics",
+  },
 ];
 
 function PropertiesTab() {
   const { t } = useTranslation();
   const { sessions, activeSessionId } = useAppStore(
-    useShallow((s) => ({ sessions: s.sessions, activeSessionId: s.activeSessionId })),
+    useShallow((s) => ({
+      sessions: s.sessions,
+      activeSessionId: s.activeSessionId,
+    }))
   );
   const active = sessions.find((s) => s.connectionId === activeSessionId);
 
   if (!active) {
-    return <p className={styles.placeholder}>{t("workbench.inspectorNoConnection")}</p>;
+    return (
+      <p className={styles.placeholder}>
+        {t("workbench.inspectorNoConnection")}
+      </p>
+    );
   }
 
   return (
@@ -61,7 +80,9 @@ function PropertiesTab() {
         <dt>Status</dt>
         <dd
           className={
-            active.status === "connected" ? styles.statusConnected : styles.statusOther
+            active.status === "connected"
+              ? styles.statusConnected
+              : styles.statusOther
           }
         >
           {active.status}
@@ -73,12 +94,16 @@ function PropertiesTab() {
 
 function TransfersTab() {
   const { t } = useTranslation();
-  return <p className={styles.placeholder}>{t("workbench.transferQueueEmpty")}</p>;
+  return (
+    <p className={styles.placeholder}>{t("workbench.transferQueueEmpty")}</p>
+  );
 }
 
 function DiagnosticsTab() {
   const { t } = useTranslation();
-  return <p className={styles.placeholder}>{t("workbench.inspectorNoContent")}</p>;
+  return (
+    <p className={styles.placeholder}>{t("workbench.inspectorNoContent")}</p>
+  );
 }
 
 export function SecondPanel() {

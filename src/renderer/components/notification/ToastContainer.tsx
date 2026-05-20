@@ -1,10 +1,12 @@
-import { motion, AnimatePresence } from 'motion/react'
-import { useShallow } from 'zustand/react/shallow'
-import { useAppStore } from '../../store'
-import styles from './ToastContainer.module.scss'
+import { motion, AnimatePresence } from "motion/react";
+import { useShallow } from "zustand/react/shallow";
+import { useAppStore } from "../../store";
+import styles from "./ToastContainer.module.scss";
 
 export function ToastContainer() {
-  const { toasts, removeToast } = useAppStore(useShallow((s) => ({ toasts: s.toasts, removeToast: s.removeToast })))
+  const { toasts, removeToast } = useAppStore(
+    useShallow((s) => ({ toasts: s.toasts, removeToast: s.removeToast }))
+  );
 
   return (
     <div className={styles.container}>
@@ -24,5 +26,5 @@ export function ToastContainer() {
         ))}
       </AnimatePresence>
     </div>
-  )
+  );
 }

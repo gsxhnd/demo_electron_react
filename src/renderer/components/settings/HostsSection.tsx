@@ -12,7 +12,7 @@ import {
   SelectGroup,
 } from "../ui/select";
 import { Badge } from "../ui/badge";
-import { useShallow } from 'zustand/react/shallow';
+import { useShallow } from "zustand/react/shallow";
 import { useAppStore } from "../../store";
 import { useTranslation } from "react-i18next";
 import { SettingsPanel, settingsPanelStyles as ps } from "./SettingsPanel";
@@ -40,7 +40,9 @@ interface HostsSectionProps {
 
 export function HostsSection({ labels, hosts }: HostsSectionProps) {
   const { t } = useTranslation();
-  const { loadSettings, addToast } = useAppStore(useShallow((s) => ({ loadSettings: s.loadSettings, addToast: s.addToast })));
+  const { loadSettings, addToast } = useAppStore(
+    useShallow((s) => ({ loadSettings: s.loadSettings, addToast: s.addToast }))
+  );
 
   const [newLabel, setNewLabel] = useState("");
   const [newHost, setNewHost] = useState("");
@@ -49,7 +51,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
   const [newPassword, setNewPassword] = useState("");
   const [newKeyPath, setNewKeyPath] = useState("");
   const [authType, setAuthType] = useState<"password" | "privateKey">(
-    "password",
+    "password"
   );
 
   const resetForm = () => {
@@ -183,7 +185,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
           </div>
           <Button
             type="button"
-            className="w-full mt-4"
+            className="mt-4 w-full"
             onClick={() => void addHost()}
           >
             {labels.addHost}
@@ -201,7 +203,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
                   <div className={ps.hostMeta}>
                     <div className={ps.hostLabel}>
                       <span className="truncate">{host.label}</span>
-                      <Badge variant="outline" className="text-xs shrink-0">
+                      <Badge variant="outline" className="shrink-0 text-xs">
                         {host.authType === "password"
                           ? labels.authBadgePassword
                           : labels.authBadgeKey}

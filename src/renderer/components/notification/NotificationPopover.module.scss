@@ -96,7 +96,8 @@
   display: flex;
   gap: 0.55rem;
   padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--color-border) 60%, transparent);
   transition: background 0.12s ease;
 
   &:last-child {
@@ -107,7 +108,7 @@
     background: color-mix(in oklab, var(--color-muted) 40%, transparent);
   }
 
-  &[data-unread='true'] {
+  &[data-unread="true"] {
     background: color-mix(in oklab, var(--color-primary) 6%, transparent);
   }
 }
@@ -116,15 +117,15 @@
   flex-shrink: 0;
   margin-top: 1px;
 
-  &[data-kind='success'] {
+  &[data-kind="success"] {
     color: var(--color-success);
   }
 
-  &[data-kind='error'] {
+  &[data-kind="error"] {
     color: var(--color-destructive);
   }
 
-  &[data-kind='info'] {
+  &[data-kind="info"] {
     color: var(--color-info);
   }
 }

@@ -20,15 +20,22 @@ import styles from "./WorkbenchTitleBar.module.scss";
 
 export function WorkbenchTitleBar() {
   const { t } = useTranslation();
-  const { sessions, activeSessionId, commandPaletteOpen, toggleCommandPalette } = useAppStore(
+  const {
+    sessions,
+    activeSessionId,
+    commandPaletteOpen,
+    toggleCommandPalette,
+  } = useAppStore(
     useShallow((s) => ({
       sessions: s.sessions,
       activeSessionId: s.activeSessionId,
       commandPaletteOpen: s.commandPaletteOpen,
       toggleCommandPalette: s.toggleCommandPalette,
-    })),
+    }))
   );
-  const activeSession = sessions.find((s) => s.connectionId === activeSessionId);
+  const activeSession = sessions.find(
+    (s) => s.connectionId === activeSessionId
+  );
   const title = activeSession
     ? `${activeSession.username}@${activeSession.host}`
     : "Puck";

@@ -5,32 +5,48 @@
  *
  * 字体 / 滚动 / 光标来自设置；Windows 本地 Shell 类型由 `windowsShell` 传入并在主进程解析为可执行文件。
  */
-import { useEffect, useRef } from 'react'
-import { Terminal } from '@xterm/xterm'
-import { FitAddon } from '@xterm/addon-fit'
-import '@xterm/xterm/css/xterm.css'
+import { useEffect, useRef } from "react";
+import { Terminal } from "@xterm/xterm";
+import { FitAddon } from "@xterm/addon-fit";
+import "@xterm/xterm/css/xterm.css";
 
-export type XtermMode = { kind: 'local' } | { kind: 'ssh'; connectionId: string }
+export type XtermMode =
+  | { kind: "local" }
+  | { kind: "ssh"; connectionId: string };
 
 export interface XtermPaneProps {
-  mode: XtermMode
-  fontSize: number
-  fontFamily: string
-  scrollback: number
-  cursorStyle?: 'block' | 'underline' | 'bar'
-  windowsShell?: 'powershell' | 'cmd' | 'wsl'
+  mode: XtermMode;
+  fontSize: number;
+  fontFamily: string;
+  scrollback: number;
+  cursorStyle?: "block" | "underline" | "bar";
+  windowsShell?: "powershell" | "cmd" | "wsl";
   /** Theme color overrides for xterm.js */
-  theme?: { background?: string; foreground?: string; cursor?: string; selectionBackground?: string }
-  onExit?: () => void
+  theme?: {
+    background?: string;
+    foreground?: string;
+    cursor?: string;
+    selectionBackground?: string;
+  };
+  onExit?: () => void;
 }
 
-export function XtermPane({ mode, fontSize, fontFamily, scrollback, cursorStyle = 'block', windowsShell, theme, onExit }: XtermPaneProps) {
-  const wrapRef = useRef<HTMLDivElement>(null)
-  const sessionIdRef = useRef<string | null>(null)
+export function XtermPane({
+  mode,
+  fontSize,
+  fontFamily,
+  scrollback,
+  cursorStyle = "block",
+  windowsShell,
+  theme,
+  onExit,
+}: XtermPaneProps) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const sessionIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const el = wrapRef.current
-    if (!el) return
+    const el = wrapRef.current;
+    if (!el) return;
 
     const term = new Terminal({
       fontSize,
@@ -39,83 +55,97 @@ export function XtermPane({ mode, fontSize, fontFamily, scrollback, cursorStyle 
       cursorBlink: true,
       cursorStyle,
       theme: theme ?? {},
-    })
-    const fit = new FitAddon()
-    term.loadAddon(fit)
-    term.open(el)
-    fit.fit()
+    });
+    const fit = new FitAddon();
+    term.loadAddon(fit);
+    term.open(el);
+    fit.fit();
 
-    const unsubs: Array<() => void> = []
+    const unsubs: Array<() => void> = [];
 
     term.onData((d) => {
-      if (mode.kind === 'local') {
-        const sid = sessionIdRef.current
-        if (sid) void window.api.ptyLocalWrite(sid, d)
+      if (mode.kind === "local") {
+        const sid = sessionIdRef.current;
+        if (sid) void window.api.ptyLocalWrite(sid, d);
       } else {
-        void window.api.sshShellWrite(mode.connectionId, d)
+        void window.api.sshShellWrite(mode.connectionId, d);
       }
-    })
+    });
 
     const applyResize = () => {
-      fit.fit()
-      const { cols, rows } = term
-      if (mode.kind === 'local') {
-        const sid = sessionIdRef.current
-        if (sid) void window.api.ptyLocalResize(sid, cols, rows)
+      fit.fit();
+      const { cols, rows } = term;
+      if (mode.kind === "local") {
+        const sid = sessionIdRef.current;
+        if (sid) void window.api.ptyLocalResize(sid, cols, rows);
       } else {
-        void window.api.sshShellResize(mode.connectionId, cols, rows)
+        void window.api.sshShellResize(mode.connectionId, cols, rows);
       }
-    }
+    };
 
-    const ro = new ResizeObserver(() => applyResize())
-    ro.observe(el)
+    const ro = new ResizeObserver(() => applyResize());
+    ro.observe(el);
 
     async function boot() {
-      if (mode.kind === 'local') {
+      if (mode.kind === "local") {
         const { sessionId } = await window.api.ptyLocalCreate({
           cols: term.cols,
           rows: term.rows,
           shell: windowsShell,
-        })
-        sessionIdRef.current = sessionId
+        });
+        sessionIdRef.current = sessionId;
         unsubs.push(
           window.api.onPtyLocalData(({ sessionId: sid, data }) => {
-            if (sid === sessionId) term.write(new Uint8Array(data))
-          }),
-        )
+            if (sid === sessionId) term.write(new Uint8Array(data));
+          })
+        );
         unsubs.push(
           window.api.onPtyLocalExit(({ sessionId: sid }) => {
-            if (sid === sessionId) onExit?.()
-          }),
-        )
+            if (sid === sessionId) onExit?.();
+          })
+        );
       } else {
         unsubs.push(
           window.api.onSshData(({ connectionId, data }) => {
-            if (connectionId === mode.connectionId) term.write(new Uint8Array(data))
-          }),
-        )
+            if (connectionId === mode.connectionId)
+              term.write(new Uint8Array(data));
+          })
+        );
         unsubs.push(
           window.api.onSshShellExit(({ connectionId }) => {
-            if (connectionId === mode.connectionId) onExit?.()
-          }),
-        )
-        applyResize()
+            if (connectionId === mode.connectionId) onExit?.();
+          })
+        );
+        applyResize();
       }
     }
 
-    void boot()
+    void boot();
 
     return () => {
-      ro.disconnect()
-      unsubs.forEach((u) => u())
-      if (mode.kind === 'local' && sessionIdRef.current) {
-        void window.api.ptyLocalKill(sessionIdRef.current)
-        sessionIdRef.current = null
+      ro.disconnect();
+      unsubs.forEach((u) => u());
+      if (mode.kind === "local" && sessionIdRef.current) {
+        void window.api.ptyLocalKill(sessionIdRef.current);
+        sessionIdRef.current = null;
       }
-      term.dispose()
-    }
+      term.dispose();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mode switches remount terminal
-  }, [mode.kind, mode.kind === 'ssh' ? mode.connectionId : 'local', fontSize, fontFamily, scrollback, cursorStyle, windowsShell])
+  }, [
+    mode.kind,
+    mode.kind === "ssh" ? mode.connectionId : "local",
+    fontSize,
+    fontFamily,
+    scrollback,
+    cursorStyle,
+    windowsShell,
+  ]);
 
-  return <div ref={wrapRef} className="h-full min-h-[120px] w-full overflow-hidden rounded-md bg-background p-1" />
+  return (
+    <div
+      ref={wrapRef}
+      className="h-full min-h-[120px] w-full overflow-hidden rounded-md bg-background p-1"
+    />
+  );
 }

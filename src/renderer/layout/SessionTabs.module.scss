@@ -10,7 +10,7 @@
 }
 
 /* ContextMenuTrigger wrapper — transparent in layout so .tab flex children work */
-.tabs > [data-slot='context-menu'] > [data-slot='context-menu-trigger'] {
+.tabs > [data-slot="context-menu"] > [data-slot="context-menu-trigger"] {
   display: contents;
 }
 
@@ -62,15 +62,15 @@
   opacity: 0.5;
 }
 
-.tabStatus[data-state='connecting'],
-.tabStatus[data-state='reconnecting'] {
+.tabStatus[data-state="connecting"],
+.tabStatus[data-state="reconnecting"] {
   background: var(--color-primary);
   opacity: 1;
   animation: pulse 1s ease-in-out infinite;
 }
 
-.tabStatus[data-state='failed'],
-.tabStatus[data-state='disconnected'] {
+.tabStatus[data-state="failed"],
+.tabStatus[data-state="disconnected"] {
   background: var(--color-destructive);
   opacity: 0.85;
 }

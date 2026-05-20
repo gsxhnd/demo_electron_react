@@ -15,7 +15,7 @@ export async function loadDevExtensions() {
       try {
         await session.defaultSession.extensions.loadExtension(
           reactDevToolsPath,
-          { allowFileAccess: true },
+          { allowFileAccess: true }
         );
         log().info("React DevTools extension loaded successfully");
       } catch (err: unknown) {

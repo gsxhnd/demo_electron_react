@@ -1,6 +1,10 @@
 import { ipcMain } from "electron";
 import { IPC_CHANNELS } from "../../shared/ipc";
-import { LOG_LEVELS, type LogLevel, type RendererLogEntry } from "../../shared/log";
+import {
+  LOG_LEVELS,
+  type LogLevel,
+  type RendererLogEntry,
+} from "../../shared/log";
 import { createLogger } from "../logger";
 
 const MAX_MESSAGE_LENGTH = 4096;
@@ -18,7 +22,7 @@ function truncateMessage(message: string): string {
 }
 
 function sanitizeMeta(
-  meta?: Record<string, unknown>,
+  meta?: Record<string, unknown>
 ): Record<string, unknown> | undefined {
   if (!meta) return undefined;
   try {
@@ -34,9 +38,7 @@ export function registerLogHandlers(): void {
     if (!entry || typeof entry.message !== "string") return;
 
     const level = sanitizeLevel(entry.level);
-    const module = entry.module
-      ? `renderer:${entry.module}`
-      : "renderer";
+    const module = entry.module ? `renderer:${entry.module}` : "renderer";
     const log = createLogger(module);
     const message = truncateMessage(entry.message);
     const meta = sanitizeMeta(entry.meta);

@@ -11,11 +11,19 @@
   border-radius: 4px;
   background: transparent;
   cursor: pointer;
-  color: color-mix(in oklab, var(--color-shell-header-foreground) 68%, transparent);
+  color: color-mix(
+    in oklab,
+    var(--color-shell-header-foreground) 68%,
+    transparent
+  );
   outline: none;
 
   &:hover {
-    background: color-mix(in oklab, var(--color-shell-header-foreground) 10%, transparent);
+    background: color-mix(
+      in oklab,
+      var(--color-shell-header-foreground) 10%,
+      transparent
+    );
     color: var(--color-shell-header-foreground);
   }
 
@@ -25,7 +33,11 @@
   }
 
   &[data-popup-open] {
-    background: color-mix(in oklab, var(--color-shell-header-foreground) 12%, transparent);
+    background: color-mix(
+      in oklab,
+      var(--color-shell-header-foreground) 12%,
+      transparent
+    );
     color: var(--color-shell-header-foreground);
   }
 }

@@ -28,7 +28,11 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@renderer/components/ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@renderer/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@renderer/components/ui/tooltip";
 import { useAppStore } from "@renderer/store";
 import styles from "./AppMenubar.module.scss";
 
@@ -40,7 +44,7 @@ export function AppMenubar() {
         toggleSecondPanel: s.toggleSecondPanel,
         toggleCommandPalette: s.toggleCommandPalette,
         setSettingsOpen: s.setSettingsOpen,
-      })),
+      }))
     );
 
   return (
@@ -69,7 +73,12 @@ export function AppMenubar() {
         />
         <TooltipContent side="bottom">{t("titleBar.menu")}</TooltipContent>
       </Tooltip>
-      <DropdownMenuContent align="start" side="bottom" sideOffset={4} className="w-52">
+      <DropdownMenuContent
+        align="start"
+        side="bottom"
+        sideOffset={4}
+        className="w-52"
+      >
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("menu.file")}</DropdownMenuLabel>
           <DropdownMenuItem
@@ -95,7 +104,10 @@ export function AppMenubar() {
             <DropdownMenuShortcut>Ctrl+,</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => window.api.close()} variant="destructive">
+          <DropdownMenuItem
+            onClick={() => window.api.close()}
+            variant="destructive"
+          >
             <LogOutIcon />
             {t("menu.quit")}
           </DropdownMenuItem>
@@ -135,7 +147,9 @@ export function AppMenubar() {
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onClick={() => {
-              (window.api as { toggleFullscreen?: () => void }).toggleFullscreen?.();
+              (
+                window.api as { toggleFullscreen?: () => void }
+              ).toggleFullscreen?.();
             }}
           >
             <MaximizeIcon />

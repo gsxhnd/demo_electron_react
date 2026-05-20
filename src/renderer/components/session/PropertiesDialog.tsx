@@ -1,21 +1,28 @@
-import type { SftpListEntry } from '@shared/types'
-import { Button } from '../ui/button'
-import { formatPerms, formatSize } from '../../lib/sftp/format'
-import styles from '../../views/SessionView.module.scss'
+import type { SftpListEntry } from "@shared/types";
+import { Button } from "../ui/button";
+import { formatPerms, formatSize } from "../../lib/sftp/format";
+import styles from "../../views/SessionView.module.scss";
 
 interface PropertiesDialogProps {
-  detail: SftpListEntry
+  detail: SftpListEntry;
   labels: {
-    title: string
-    close: string
-  }
-  onClose: () => void
+    title: string;
+    close: string;
+  };
+  onClose: () => void;
 }
 
-export function PropertiesDialog({ detail, labels, onClose }: PropertiesDialogProps) {
+export function PropertiesDialog({
+  detail,
+  labels,
+  onClose,
+}: PropertiesDialogProps) {
   return (
     <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(event) => event.stopPropagation()}>
+      <div
+        className={styles.modal}
+        onClick={(event) => event.stopPropagation()}
+      >
         <h3 className={styles.modalTitle}>{labels.title}</h3>
         <div className={styles.propsTable}>
           <div className={styles.propsRow}>
@@ -24,7 +31,9 @@ export function PropertiesDialog({ detail, labels, onClose }: PropertiesDialogPr
           </div>
           <div className={styles.propsRow}>
             <span className={styles.propsLabel}>Type</span>
-            <span className={styles.propsValue}>{detail.isDirectory ? 'Directory' : 'File'}</span>
+            <span className={styles.propsValue}>
+              {detail.isDirectory ? "Directory" : "File"}
+            </span>
           </div>
           <div className={styles.propsRow}>
             <span className={styles.propsLabel}>Size</span>
@@ -37,7 +46,9 @@ export function PropertiesDialog({ detail, labels, onClose }: PropertiesDialogPr
           {detail.mtimeMs ? (
             <div className={styles.propsRow}>
               <span className={styles.propsLabel}>Modified</span>
-              <span className={styles.propsValue}>{new Date(detail.mtimeMs).toLocaleString()}</span>
+              <span className={styles.propsValue}>
+                {new Date(detail.mtimeMs).toLocaleString()}
+              </span>
             </div>
           ) : null}
         </div>
@@ -48,5 +59,5 @@ export function PropertiesDialog({ detail, labels, onClose }: PropertiesDialogPr
         </div>
       </div>
     </div>
-  )
+  );
 }

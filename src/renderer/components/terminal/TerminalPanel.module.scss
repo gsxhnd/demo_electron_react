@@ -48,18 +48,30 @@
   color: var(--color-muted-foreground);
 }
 
-.status[data-state='connected'] {
-  border-color: color-mix(in oklab, var(--color-success) 35%, var(--color-border));
+.status[data-state="connected"] {
+  border-color: color-mix(
+    in oklab,
+    var(--color-success) 35%,
+    var(--color-border)
+  );
   color: var(--color-success);
 }
 
-.status[data-state='connecting'] {
-  border-color: color-mix(in oklab, var(--color-warning) 35%, var(--color-border));
+.status[data-state="connecting"] {
+  border-color: color-mix(
+    in oklab,
+    var(--color-warning) 35%,
+    var(--color-border)
+  );
   color: var(--color-warning);
 }
 
-.status[data-state='disconnected'] {
-  border-color: color-mix(in oklab, var(--color-muted-foreground) 35%, var(--color-border));
+.status[data-state="disconnected"] {
+  border-color: color-mix(
+    in oklab,
+    var(--color-muted-foreground) 35%,
+    var(--color-border)
+  );
 }
 
 .meta {

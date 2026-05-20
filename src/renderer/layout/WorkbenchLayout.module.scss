@@ -20,7 +20,11 @@
   transition: background 0.15s ease;
 
   &:hover {
-    background: color-mix(in oklab, var(--color-sidebar-border) 70%, transparent);
+    background: color-mix(
+      in oklab,
+      var(--color-sidebar-border) 70%,
+      transparent
+    );
   }
 }
 

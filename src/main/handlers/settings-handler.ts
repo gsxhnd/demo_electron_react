@@ -64,7 +64,7 @@ export function registerSettingsHandlers() {
       const merged = { ...current, ...partial };
       saveSettings(merged);
       return merged;
-    },
+    }
   );
 
   // ========================================================================
@@ -100,7 +100,7 @@ export function registerSettingsHandlers() {
     IPC_CHANNELS.HOSTS_ADD,
     (_event, host: Omit<HostProfile, "id">) => {
       return addHost(host);
-    },
+    }
   );
 
   /**
@@ -116,7 +116,7 @@ export function registerSettingsHandlers() {
     IPC_CHANNELS.HOSTS_UPDATE,
     (_event, id: string, updates: Partial<HostProfile>) => {
       return updateHost(id, updates);
-    },
+    }
   );
 
   /**
@@ -161,7 +161,7 @@ export function registerSettingsHandlers() {
     IPC_CHANNELS.KNOWN_HOSTS_REMOVE,
     (_event, host: string, port: number) => {
       return removeKnownHost(host, port);
-    },
+    }
   );
 
   /**

@@ -56,11 +56,17 @@
   border-radius: 9px;
   border: 1px solid var(--color-border);
   background: var(--color-card);
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     background: color-mix(in oklab, var(--color-muted) 40%, var(--color-card));
-    border-color: color-mix(in oklab, var(--color-primary) 18%, var(--color-border));
+    border-color: color-mix(
+      in oklab,
+      var(--color-primary) 18%,
+      var(--color-border)
+    );
   }
 }
 
