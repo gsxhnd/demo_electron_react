@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /* Puck themes toggle `.dark` on <html>; shadcn `dark:` utilities must follow that class. */
 @custom-variant dark (&:is(.dark *));
