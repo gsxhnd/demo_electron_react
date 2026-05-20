@@ -40,7 +40,9 @@ const config: ForgeConfig = {
     ],
   },
 
-  rebuildConfig: {},
+  rebuildConfig: {
+    onlyModules: ["node-pty", "ssh2"],
+  },
 
   makers: [new MakerZIP({}, ["darwin", "linux", "win32"])],
 

@@ -9,6 +9,9 @@
     "url": "https://github.com/gsxhnd/Puck"
   },
   "main": "./dist/main/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev:renderer": "vite dev --config vite.renderer.config.ts",
     "dev:main": "vite build --config vite.main.config.ts --mode development --watch",

@@ -15,6 +15,8 @@ export default defineConfig({
     emptyOutDir: true,
   },
   resolve: {
+    // shadcn exports tailwind.css under the "style" condition only
+    conditions: ["style", "import", "module", "browser", "default"],
     alias: {
       "@renderer": resolve(__dirname, "src/renderer"),
       "@shared": resolve(__dirname, "src/shared"),
