@@ -5,7 +5,9 @@
 import { ipcMain, WebContents } from "electron";
 import * as pty from "node-pty";
 import { randomUUID } from "crypto";
+import { execSync } from "child_process";
 import { IPC_CHANNELS } from "../shared/ipc";
+import type { DetectedShell, ShellDetection } from "../shared/types";
 
 // ============================================================================
 // 类型定义 | Type definitions
@@ -33,6 +35,101 @@ function resolveShell(shell?: WindowsShell): string {
   if (shell === "cmd") return "cmd.exe";
   if (shell === "wsl") return "wsl.exe";
   return "powershell.exe";
+}
+
+// ============================================================================
+// Shell detection | Shell detection
+// ============================================================================
+
+/**
+ * Extract a human-readable shell name from its executable path.
+ * e.g. "/bin/bash" → "bash", "/usr/bin/zsh" → "zsh",
+ *      "powershell.exe" → "PowerShell", "wsl.exe" → "WSL"
+ */
+function shellNameFromPath(path: string): string {
+  const base = path.replace(/\\/g, "/").split("/").pop() ?? path;
+  const name = base.replace(/\.exe$/i, "");
+  // Capitalize common names for display
+  const display: Record<string, string> = {
+    powershell: "PowerShell",
+    pwsh: "PowerShell",
+    cmd: "cmd",
+    wsl: "WSL",
+    bash: "bash",
+    zsh: "zsh",
+    fish: "fish",
+    sh: "sh",
+    dash: "dash",
+    tcsh: "tcsh",
+    ksh: "ksh",
+  };
+  return display[name] ?? name;
+}
+
+/**
+ * Detect available shells on the current platform.
+ *
+ * - Linux/macOS: Uses $SHELL env var, falls back to /bin/bash.
+ *   Returns a single-element available array.
+ * - Windows: Checks for WSL, PowerShell (pwsh or powershell), and cmd.
+ *   Returns all found shells (ordered by preference: WSL > pwsh > powershell > cmd).
+ */
+function detectShells(): ShellDetection {
+  const platform = process.platform;
+
+  // ── Unix (Linux / macOS) ──────────────────────────────────────────────
+  if (platform !== "win32") {
+    const shellPath = process.env.SHELL || "/bin/bash";
+    const name = shellNameFromPath(shellPath);
+    const current: DetectedShell = { path: shellPath, name, platform };
+    return { current, available: [current] };
+  }
+
+  // ── Windows ───────────────────────────────────────────────────────────
+  const available: DetectedShell[] = [];
+
+  // Check for WSL
+  try {
+    execSync("wsl --status", { stdio: "ignore", timeout: 5000 });
+    available.push({ path: "wsl.exe", name: "WSL", platform: "win32" });
+  } catch {
+    /* WSL not available */
+  }
+
+  // Check for PowerShell 7+ (pwsh)
+  try {
+    execSync("where pwsh", { stdio: "ignore", timeout: 3000 });
+    available.push({ path: "pwsh.exe", name: "PowerShell", platform: "win32" });
+  } catch {
+    /* pwsh not in PATH */
+  }
+
+  // PowerShell 5 (always available on modern Windows, or as Windows PowerShell)
+  try {
+    execSync("where powershell", { stdio: "ignore", timeout: 3000 });
+    // Avoid duplicate if pwsh is also PowerShell
+    if (!available.some((s) => s.name === "PowerShell")) {
+      available.push({
+        path: "powershell.exe",
+        name: "PowerShell",
+        platform: "win32",
+      });
+    }
+  } catch {
+    /* powershell not in PATH — unlikely */
+  }
+
+  // cmd.exe is always available on Windows
+  available.push({ path: "cmd.exe", name: "cmd", platform: "win32" });
+
+  // Default to first available (preference order)
+  const current = available[0] ?? {
+    path: "cmd.exe",
+    name: "cmd",
+    platform: "win32",
+  };
+
+  return { current, available };
 }
 
 // ============================================================================
@@ -114,6 +211,19 @@ function cleanupWebContents(wc: WebContents) {
  * PTY creation, write, resize, kill operations
  */
 export function registerPtyHandlers() {
+  /**
+   * 检测当前平台的可用Shell
+   * IPC: pty:detect-shell
+   * 返回: ShellDetection { current, available }
+   *
+   * Detect available shells on the current platform
+   * IPC: pty:detect-shell
+   * Returns: ShellDetection { current, available }
+   */
+  ipcMain.handle(IPC_CHANNELS.PTY_DETECT_SHELL, () => {
+    return detectShells();
+  });
+
   /**
    * 创建新的PTY会话
    * IPC: pty:local:create

@@ -3,7 +3,7 @@
  * 管理本地终端状态生命周期：connecting → connected → disconnected/failed。
  * 子进程退出后提供「新建 Shell」以重新挂载终端，无需离开路由。
  */
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertCircle, RotateCw } from "lucide-react";
 import { useAppStore } from "../store";
@@ -23,6 +23,7 @@ export function LocalTerminalView() {
   const [terminalKey, setTerminalKey] = useState(0);
   const [localStatus, setLocalStatus] = useState<LocalTermStatus>("connecting");
   const [exitError, setExitError] = useState<string | null>(null);
+  const [detectedShellName, setDetectedShellName] = useState<string>("shell");
 
   const spawnNewLocalShell = useCallback(() => {
     setLocalStatus("connecting");
@@ -38,6 +39,13 @@ export function LocalTerminalView() {
     } else {
       setLocalStatus("disconnected");
     }
+  }, []);
+
+  // Detect the local shell on mount
+  useEffect(() => {
+    void window.api.pty.detectShell().then((detection) => {
+      setDetectedShellName(detection.current.name);
+    });
   }, []);
 
   const isRunning = localStatus === "connecting" || localStatus === "connected";
@@ -72,6 +80,7 @@ export function LocalTerminalView() {
             protocol="Local"
             status={localStatus === "connecting" ? "connecting" : "connected"}
             settings={term}
+            detectedShellName={detectedShellName}
             onExit={handleTerminalExit}
           />
         ) : null}

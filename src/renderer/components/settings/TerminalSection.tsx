@@ -34,6 +34,8 @@ interface TerminalSectionProps {
   cursorBlink: boolean;
   terminalType: string;
   windowsShell: "powershell" | "cmd" | "wsl";
+  /** Available Windows shells detected on the system */
+  availableWindowsShells?: { value: string; label: string }[];
   onFontSizeChange: (value: number) => void;
   onScrollbackChange: (value: number) => void;
   onFontFamilyChange: (value: string) => void;
@@ -54,6 +56,7 @@ export function TerminalSection({
   cursorBlink,
   terminalType,
   windowsShell,
+  availableWindowsShells,
   onFontSizeChange,
   onScrollbackChange,
   onFontFamilyChange,
@@ -172,9 +175,18 @@ export function TerminalSection({
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="powershell">PowerShell</SelectItem>
-                  <SelectItem value="cmd">cmd</SelectItem>
-                  <SelectItem value="wsl">WSL</SelectItem>
+                  {(availableWindowsShells && availableWindowsShells.length > 0
+                    ? availableWindowsShells
+                    : [
+                        { value: "powershell", label: "PowerShell" },
+                        { value: "cmd", label: "cmd" },
+                        { value: "wsl", label: "WSL" },
+                      ]
+                  ).map((s) => (
+                    <SelectItem key={s.value} value={s.value}>
+                      {s.label}
+                    </SelectItem>
+                  ))}
                 </SelectGroup>
               </SelectContent>
             </Select>

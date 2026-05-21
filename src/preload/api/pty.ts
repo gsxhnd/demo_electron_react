@@ -11,6 +11,15 @@ import { IPC_CHANNELS } from "../../shared/ipc";
  */
 export const ptyApi = {
   /**
+   * 检测当前平台可用的Shell
+   * 返回: ShellDetection { current, available }
+   *
+   * Detect available shells on the current platform
+   * Returns: ShellDetection { current, available }
+   */
+  detectShell: () => ipcRenderer.invoke(IPC_CHANNELS.PTY_DETECT_SHELL),
+
+  /**
    * 创建新的本地PTY会话
    * 返回 { sessionId }
    * 参数: 可选配置 { cwd?, cols?, rows?, shell? }

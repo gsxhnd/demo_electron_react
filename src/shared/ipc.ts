@@ -22,6 +22,7 @@ export const IPC_CHANNELS = {
   DIALOG_SAVE_FILE: "dialog:save-file",
 
   // Local PTY (Phase 1) — bytes over IPC as Uint8Array
+  PTY_DETECT_SHELL: "pty:detect-shell",
   PTY_LOCAL_CREATE: "pty:local:create",
   PTY_LOCAL_WRITE: "pty:local:write",
   PTY_LOCAL_RESIZE: "pty:local:resize",

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import type { DetectedShell } from "@shared/types";
 import {
   PaletteIcon,
   TerminalIcon,
@@ -55,6 +56,23 @@ export function SettingsView() {
     saveTerminal,
     saveEditor,
   } = useSettingsDraftState();
+
+  const isWindows = window.api.window.platform === "win32";
+  const [availableWinShells, setAvailableWinShells] = useState<
+    { value: string; label: string }[] | undefined
+  >(undefined);
+
+  useEffect(() => {
+    if (!isWindows) return;
+    void window.api.pty.detectShell().then((detection) => {
+      setAvailableWinShells(
+        detection.available.map((s: DetectedShell) => ({
+          value: s.name === "PowerShell" ? "powershell" : s.name.toLowerCase(),
+          label: s.name,
+        })),
+      );
+    });
+  }, [isWindows]);
 
   const hostLabels = useMemo(
     () => ({
@@ -189,7 +207,7 @@ export function SettingsView() {
 
                 {activeSection === "terminal" && (
                   <TerminalSection
-                    showWindowsShell={window.api.window.platform === "win32"}
+                    showWindowsShell={isWindows}
                     labels={terminalLabels}
                     fontSize={termValues.fontSize}
                     scrollback={termValues.scrollback}
@@ -202,6 +220,7 @@ export function SettingsView() {
                     windowsShell={
                       termValues.windowsShell as "powershell" | "cmd" | "wsl"
                     }
+                    availableWindowsShells={availableWinShells}
                     onFontSizeChange={(v) => updateTermField("fontSize", v)}
                     onScrollbackChange={(v) => updateTermField("scrollback", v)}
                     onFontFamilyChange={(v) => updateTermField("fontFamily", v)}

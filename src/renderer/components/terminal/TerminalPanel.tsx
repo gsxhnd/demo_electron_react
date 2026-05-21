@@ -13,6 +13,8 @@ interface TerminalPanelProps {
   status: "connecting" | "connected" | "disconnected" | "failed";
   settings?: TerminalSettings;
   session?: RemoteSessionMeta;
+  /** Detected local shell display name (e.g. "bash", "zsh", "PowerShell") */
+  detectedShellName?: string;
   onExit?: (error?: Error) => void;
 }
 
@@ -23,11 +25,12 @@ export function TerminalPanel({
   status,
   settings,
   session,
+  detectedShellName,
   onExit,
 }: TerminalPanelProps) {
   const meta = session
     ? `${session.username}@${session.host}:${session.port}`
-    : (settings?.windowsShell ?? "shell");
+    : (detectedShellName ?? settings?.windowsShell ?? "shell");
 
   return (
     <section

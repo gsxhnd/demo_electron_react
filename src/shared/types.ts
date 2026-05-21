@@ -57,6 +57,24 @@ export type HostProfile =
   | HostProfileNone
   | HostProfilePrompt;
 
+/** Detected local shell info returned by pty:detect-shell */
+export interface DetectedShell {
+  /** Executable path (e.g. "/bin/bash", "powershell.exe") */
+  path: string;
+  /** Display name (e.g. "bash", "zsh", "PowerShell", "cmd", "WSL") */
+  name: string;
+  /** Platform this shell runs on */
+  platform: NodeJS.Platform;
+}
+
+/** Available shells on the system (Windows may return multiple) */
+export interface ShellDetection {
+  /** Currently configured / detected shell */
+  current: DetectedShell;
+  /** All available shells (Windows only; Unix returns single-element array) */
+  available: DetectedShell[];
+}
+
 export interface TerminalSettings {
   fontSize: number;
   scrollback: number;

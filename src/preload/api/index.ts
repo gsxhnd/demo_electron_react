@@ -47,6 +47,7 @@ export const api = {
   },
 
   pty: {
+    detectShell: ptyApi.detectShell,
     create: ptyApi.create,
     write: ptyApi.write,
     resize: ptyApi.resize,
