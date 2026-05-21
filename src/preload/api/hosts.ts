@@ -40,4 +40,16 @@ export const hostsApi = {
    */
   remove: (id: string): Promise<HostProfile[]> =>
     ipcRenderer.invoke(IPC_CHANNELS.HOSTS_REMOVE, id),
+
+  /**
+   * 重新排序SSH主机配置
+   * 接受新的ID顺序数组
+   * 返回排序后的主机列表
+   *
+   * Reorder SSH host profiles
+   * Accepts array of IDs in new order
+   * Returns reordered host list
+   */
+  reorder: (orderedIds: string[]): Promise<HostProfile[]> =>
+    ipcRenderer.invoke(IPC_CHANNELS.HOSTS_REORDER, orderedIds),
 };

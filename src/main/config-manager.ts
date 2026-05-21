@@ -228,6 +228,23 @@ export function removeHost(id: string): HostProfile[] {
   return settings.hosts;
 }
 
+/**
+ * 重新排序主机配置
+ * 接受新的ID顺序数组，按此顺序重新排列hosts
+ *
+ * Reorder host profiles
+ * Accepts an array of IDs in the new order, rearranges hosts accordingly
+ */
+export function reorderHosts(orderedIds: string[]): HostProfile[] {
+  const settings = loadSettings();
+  const hostMap = new Map(settings.hosts.map((h) => [h.id, h]));
+  settings.hosts = orderedIds
+    .map((id) => hostMap.get(id))
+    .filter((h): h is HostProfile => !!h);
+  saveSettings(settings);
+  return settings.hosts;
+}
+
 // ============================================================================
 // 主题管理 | Theme management
 // ============================================================================

@@ -10,6 +10,7 @@ export const IPC_CHANNELS = {
   HOSTS_ADD: "hosts:add",
   HOSTS_UPDATE: "hosts:update",
   HOSTS_REMOVE: "hosts:remove",
+  HOSTS_REORDER: "hosts:reorder",
 
   WINDOW_MINIMIZE: "window:minimize",
   WINDOW_MAXIMIZE: "window:maximize",

@@ -13,6 +13,7 @@ import {
   addHost,
   updateHost,
   removeHost,
+  reorderHosts,
 } from "../config-manager";
 import {
   loadKnownHosts,
@@ -130,6 +131,19 @@ export function registerSettingsHandlers() {
    */
   ipcMain.handle(IPC_CHANNELS.HOSTS_REMOVE, (_event, id: string) => {
     return removeHost(id);
+  });
+
+  /**
+   * 重新排序主机配置
+   * IPC: hosts:reorder
+   * 参数: 新的ID顺序数组 | Arguments: Array of IDs in new order
+   * 返回: 排序后的主机列表 | Returns: Reordered host list
+   *
+   * Reorder host profiles
+   * IPC: hosts:reorder
+   */
+  ipcMain.handle(IPC_CHANNELS.HOSTS_REORDER, (_event, orderedIds: string[]) => {
+    return reorderHosts(orderedIds);
   });
 
   // ========================================================================

@@ -29,6 +29,7 @@ export const api = {
     add: hostsApi.add,
     update: hostsApi.update,
     remove: hostsApi.remove,
+    reorder: hostsApi.reorder,
   },
 
   window: {

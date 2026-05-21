@@ -73,6 +73,89 @@
   letter-spacing: 0.04em;
   color: var(--color-muted-foreground);
   padding: 0 0.25rem 0.35rem;
+  flex: 1;
+}
+
+/* Group header with title + action button */
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.addBtn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--color-muted-foreground);
+
+  &:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+}
+
+/* Sortable host item row */
+.sortableItem {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  border-radius: 8px;
+
+  &:hover .dragHandle {
+    opacity: 1;
+  }
+}
+
+.sortableItem.dragging {
+  opacity: 0.4;
+}
+
+/* Drag handle (grip icon) */
+.dragHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 32px;
+  flex-shrink: 0;
+  cursor: grab;
+  color: var(--color-muted-foreground);
+  opacity: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 4px;
+  transition: opacity 0.15s;
+
+  &:hover {
+    color: var(--color-foreground);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+/* Drag overlay shown while dragging */
+.dragOverlay {
+  z-index: 100;
+}
+
+.dragOverlayItem {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 8px;
+  background: var(--color-popover);
+  color: var(--color-foreground);
+  font-size: 0.84rem;
+  padding: 0.4rem 0.75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--color-border);
+  min-height: 32px;
 }
 
 .link,
