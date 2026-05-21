@@ -14,13 +14,14 @@ export function useRemoteShellLifecycle(
 ) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { sessions, removeSession, updateSessionStatus, addToast } =
+  const { sessions, removeSession, updateSessionStatus, addToast, settings } =
     useAppStore(
       useShallow((s) => ({
         sessions: s.sessions,
         removeSession: s.removeSession,
         updateSessionStatus: s.updateSessionStatus,
         addToast: s.addToast,
+        settings: s.settings,
       })),
     );
 
@@ -32,7 +33,9 @@ export function useRemoteShellLifecycle(
       updateSessionStatus(cid, "connecting");
       rerender();
       try {
-        await window.api.ssh.shellStart(cid);
+        await window.api.ssh.shellStart(cid, {
+          term: settings?.terminal.terminalType ?? "xterm-256color",
+        });
         if (cancelledRef?.current) return;
         s.shellPhase = "connected";
         updateSessionStatus(cid, "connected");
@@ -51,21 +54,32 @@ export function useRemoteShellLifecycle(
         }
       }
     },
-    [cid, addToast, t, navigate, updateSessionStatus, getState, rerender],
+    [cid, addToast, t, navigate, updateSessionStatus, getState, rerender, settings],
   );
 
   useEffect(() => {
     if (!cid || !meta) return;
     const cancelledRef = { current: false };
     void startRemoteShell(false, cancelledRef);
+
+    const unsub = window.api.ssh.onConnectionClosed(({ connectionId, reason }) => {
+      if (connectionId !== cid) return;
+      const s = getState();
+      s.shellPhase = "exited";
+      updateSessionStatus(cid, "disconnected");
+      rerender();
+      addToast(reason || t("session.connectionLost"), "error");
+    });
+
     return () => {
       cancelledRef.current = true;
+      unsub();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cid]);
 
   const disconnect = useCallback(async () => {
-    await window.api.sshDisconnect(cid);
+    await window.api.ssh.disconnect(cid);
     updateSessionStatus(cid, "disconnected");
     removeSession(cid);
     if (sessions.length <= 1) {
@@ -76,7 +90,7 @@ export function useRemoteShellLifecycle(
   useEffect(() => {
     return () => {
       if (cid) {
-        void window.api.sshDisconnect(cid);
+        void window.api.ssh.disconnect(cid);
         removeSession(cid);
       }
     };

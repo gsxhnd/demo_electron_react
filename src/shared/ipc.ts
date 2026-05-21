@@ -37,6 +37,7 @@ export const IPC_CHANNELS = {
   SSH_SHELL_RESIZE: "ssh:shell:resize",
   SSH_DATA: "ssh:data",
   SSH_SHELL_EXIT: "ssh:shell:exit",
+  SSH_CONNECTION_CLOSED: "ssh:connection:closed",
 
   // Known hosts (Phase 2)
   KNOWN_HOSTS_LIST: "known-hosts:list",

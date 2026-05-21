@@ -14,6 +14,7 @@ export function useSshConnect() {
   );
   const { recordRecent } = useRecentConnections();
   const [connecting, setConnecting] = useState(false);
+  const [promptHost, setPromptHost] = useState<HostProfile | null>(null);
 
   const doConnect = useCallback(
     async (
@@ -57,10 +58,14 @@ export function useSshConnect() {
     [addSession, addToast, navigate, recordRecent, t],
   );
 
-  const connectSaved = useCallback(
-    async (host: HostProfile) => {
-      const pass = host.password;
+  const connectWithPayload = useCallback(
+    async (
+      host: HostProfile,
+      passwordOverride?: string,
+    ) => {
+      const pass = host.password ?? passwordOverride;
       const keyPath = host.privateKeyPath;
+
       if (host.authType === "password" && !pass) {
         addToast(t("welcome.noPasswordStored"), "error");
         return;
@@ -75,7 +80,7 @@ export function useSshConnect() {
           host: host.host,
           port: host.port || 22,
           username: host.username,
-          password: host.authType === "password" ? pass : undefined,
+          password: host.authType !== "privateKey" ? pass : undefined,
           privateKeyPath: host.authType === "privateKey" ? keyPath : undefined,
           passphrase: host.passphrase,
           expectedFingerprint: host.trustedFingerprint,
@@ -86,9 +91,37 @@ export function useSshConnect() {
     [addToast, doConnect, t],
   );
 
+  const connectSaved = useCallback(
+    async (host: HostProfile) => {
+      if (host.authType === "prompt") {
+        setPromptHost(host);
+        return;
+      }
+      await connectWithPayload(host);
+    },
+    [connectWithPayload],
+  );
+
+  const submitPromptPassword = useCallback(
+    async (password: string) => {
+      const host = promptHost;
+      setPromptHost(null);
+      if (!host) return;
+      await connectWithPayload(host, password);
+    },
+    [promptHost, connectWithPayload],
+  );
+
+  const cancelPrompt = useCallback(() => {
+    setPromptHost(null);
+  }, []);
+
   return {
     connecting,
     doConnect,
     connectSaved,
+    promptHost,
+    submitPromptPassword,
+    cancelPrompt,
   };
 }

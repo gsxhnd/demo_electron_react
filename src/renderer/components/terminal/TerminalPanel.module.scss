@@ -74,6 +74,15 @@
   );
 }
 
+.status[data-state="failed"] {
+  border-color: color-mix(
+    in oklab,
+    var(--color-destructive) 35%,
+    var(--color-border)
+  );
+  color: var(--color-destructive);
+}
+
 .meta {
   color: var(--color-muted-foreground);
   font-family: var(--font-mono);

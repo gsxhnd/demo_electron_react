@@ -24,6 +24,7 @@ export const ptyApi = {
     cols?: number;
     rows?: number;
     shell?: "powershell" | "cmd" | "wsl";
+    term?: string;
   }) => ipcRenderer.invoke(IPC_CHANNELS.PTY_LOCAL_CREATE, opts),
 
   /**

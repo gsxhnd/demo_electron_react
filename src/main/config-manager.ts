@@ -81,6 +81,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
     scrollback: 5000,
     fontFamily: 'Menlo, Monaco, "Courier New", monospace',
     cursorStyle: "block",
+    cursorBlink: true,
+    terminalType: "xterm-256color",
     windowsShell: "powershell",
   },
   editor: {

@@ -6,6 +6,7 @@ import { useAppStore } from "../store";
 import { useShallow } from "zustand/react/shallow";
 import { useSshConnect } from "../hooks/connection/useSshConnect";
 import { useRecentConnections } from "../hooks/connection/use-recent-connections";
+import { PasswordPromptDialog } from "../components/connections/PasswordPromptDialog";
 import { DashboardStatsPanel } from "../components/dashboard/DashboardStatsPanel";
 import { RecentConnectionsPanel } from "../components/dashboard/RecentConnectionsPanel";
 import styles from "./DashboardView.module.scss";
@@ -21,7 +22,7 @@ export function DashboardView() {
     })),
   );
   const { recents } = useRecentConnections();
-  const { connecting, connectSaved } = useSshConnect();
+  const { connecting, connectSaved, promptHost, submitPromptPassword, cancelPrompt } = useSshConnect();
   const [knownHostsCount, setKnownHostsCount] = useState(0);
 
   useEffect(() => {
@@ -69,6 +70,12 @@ export function DashboardView() {
         connecting={connecting}
         onConnect={(host) => void connectSaved(host)}
         onViewConnections={() => navigate("/connections")}
+      />
+      <PasswordPromptDialog
+        open={!!promptHost}
+        hostLabel={promptHost?.label ?? ""}
+        onCancel={cancelPrompt}
+        onSubmit={(password) => void submitPromptPassword(password)}
       />
     </motion.div>
   );

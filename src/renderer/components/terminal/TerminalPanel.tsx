@@ -10,7 +10,7 @@ interface TerminalPanelProps {
   mode: XtermMode;
   title: string;
   protocol: "Local" | "SSH";
-  status: "connecting" | "connected" | "disconnected";
+  status: "connecting" | "connected" | "disconnected" | "failed";
   settings?: TerminalSettings;
   session?: RemoteSessionMeta;
   onExit?: (error?: Error) => void;
@@ -53,6 +53,8 @@ export function TerminalPanel({
           fontFamily={settings?.fontFamily ?? "Menlo, Monaco, monospace"}
           scrollback={settings?.scrollback ?? 5000}
           cursorStyle={settings?.cursorStyle ?? "block"}
+          cursorBlink={settings?.cursorBlink ?? true}
+          terminalType={settings?.terminalType ?? "xterm-256color"}
           windowsShell={settings?.windowsShell ?? "powershell"}
           onExit={onExit}
         />

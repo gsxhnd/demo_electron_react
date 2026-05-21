@@ -1,6 +1,7 @@
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import { Checkbox } from "../ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -21,6 +22,8 @@ interface TerminalSectionProps {
     cursorBlock: string;
     cursorUnderline: string;
     cursorBar: string;
+    cursorBlink: string;
+    terminalType: string;
     windowsShell: string;
     save: string;
   };
@@ -28,11 +31,15 @@ interface TerminalSectionProps {
   scrollback: number;
   fontFamily: string;
   cursorStyle: "block" | "underline" | "bar";
+  cursorBlink: boolean;
+  terminalType: string;
   windowsShell: "powershell" | "cmd" | "wsl";
   onFontSizeChange: (value: number) => void;
   onScrollbackChange: (value: number) => void;
   onFontFamilyChange: (value: string) => void;
   onCursorStyleChange: (value: "block" | "underline" | "bar") => void;
+  onCursorBlinkChange: (value: boolean) => void;
+  onTerminalTypeChange: (value: string) => void;
   onWindowsShellChange: (value: "powershell" | "cmd" | "wsl") => void;
   onSave: () => void;
 }
@@ -44,11 +51,15 @@ export function TerminalSection({
   scrollback,
   fontFamily,
   cursorStyle,
+  cursorBlink,
+  terminalType,
   windowsShell,
   onFontSizeChange,
   onScrollbackChange,
   onFontFamilyChange,
   onCursorStyleChange,
+  onCursorBlinkChange,
+  onTerminalTypeChange,
   onWindowsShellChange,
   onSave,
 }: TerminalSectionProps) {
@@ -124,6 +135,28 @@ export function TerminalSection({
           </Select>
         </div>
 
+        <div className={ps.field}>
+          <Label htmlFor="term-type">{labels.terminalType}</Label>
+          <Select
+            value={terminalType}
+            onValueChange={(value) => value && onTerminalTypeChange(value)}
+          >
+            <SelectTrigger id="term-type" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="xterm-256color">xterm-256color</SelectItem>
+                <SelectItem value="xterm">xterm</SelectItem>
+                <SelectItem value="xterm-color">xterm-color</SelectItem>
+                <SelectItem value="vt100">vt100</SelectItem>
+                <SelectItem value="linux">linux</SelectItem>
+                <SelectItem value="ansi">ansi</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
+
         {showWindowsShell ? (
           <div className={ps.field}>
             <Label htmlFor="term-shell">{labels.windowsShell}</Label>
@@ -147,6 +180,15 @@ export function TerminalSection({
             </Select>
           </div>
         ) : null}
+
+        <div className={ps.checkboxRow}>
+          <Checkbox
+            id="term-cursor-blink"
+            checked={cursorBlink}
+            onCheckedChange={(checked) => onCursorBlinkChange(!!checked)}
+          />
+          <Label htmlFor="term-cursor-blink">{labels.cursorBlink}</Label>
+        </div>
       </div>
     </SettingsPanel>
   );

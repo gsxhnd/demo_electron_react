@@ -3,8 +3,9 @@
  * SSH Connection Manager - Manages SSH client connections, lifecycle, and cleanup
  */
 
-import { WebContents } from "electron";
+import { WebContents, webContents } from "electron";
 import { Client, ConnectConfig, SFTPWrapper, ClientChannel } from "ssh2";
+import { IPC_CHANNELS } from "../shared/ipc";
 import type { SshConnectPayload, SshConnectResult } from "../shared/types";
 import { findKnownHost, addKnownHost } from "./known-hosts-manager";
 import { readFileSync, existsSync } from "fs";
@@ -201,8 +202,7 @@ export function createSshConnection(
     }
 
     if (!config.password && !config.privateKey) {
-      reject(new Error("Password or private key required"));
-      return;
+      // Allow agent-based or keyboard-interactive auth when no credentials are provided
     }
 
     client
@@ -217,6 +217,29 @@ export function createSshConnection(
         });
         trackConn(wc.id, connectionId);
         registerDestroyHook(wc);
+
+        // 监听非预期断开（网络中断、服务器超时等）
+        // Listen for unexpected disconnects (network drop, server timeout, etc.)
+        client.on("close", () => {
+          const w = webContents.fromId(wc.id);
+          if (w && !w.isDestroyed()) {
+            w.send(IPC_CHANNELS.SSH_CONNECTION_CLOSED, {
+              connectionId,
+              reason: "Connection closed unexpectedly",
+            });
+          }
+          disconnectConnection(connectionId);
+        });
+        client.on("error", (err) => {
+          const w = webContents.fromId(wc.id);
+          if (w && !w.isDestroyed()) {
+            w.send(IPC_CHANNELS.SSH_CONNECTION_CLOSED, {
+              connectionId,
+              reason: err.message || "Connection error",
+            });
+          }
+          disconnectConnection(connectionId);
+        });
 
         // 保存指纹到已知主机 | Save fingerprint to known hosts
         const isNewHost = !existing || existing.fingerprint !== fingerprint;

@@ -77,7 +77,11 @@ export function registerSshHandlers() {
    */
   ipcMain.handle(
     IPC_CHANNELS.SSH_SHELL_START,
-    (event, connectionId: string) => {
+    (
+      event,
+      connectionId: string,
+      opts?: { term?: string; cols?: number; rows?: number },
+    ) => {
       const wc = event.sender;
       const conn = getConnection(connectionId);
 
@@ -85,9 +89,13 @@ export function registerSshHandlers() {
         throw new Error("Unknown connection");
       }
 
+      const termType = opts?.term || "xterm-256color";
+      const cols = Math.max(2, opts?.cols ?? 80);
+      const rows = Math.max(2, opts?.rows ?? 24);
+
       return new Promise<void>((resolve, reject) => {
         conn.client.shell(
-          { term: "xterm-256color", cols: 80, rows: 24 },
+          { term: termType, cols, rows },
           (err, stream) => {
             if (err) {
               reject(err);

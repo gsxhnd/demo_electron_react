@@ -5,6 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 import { useAppStore } from "@renderer/store";
 import { Button } from "@renderer/components/ui/button";
 import { useSshConnect } from "@renderer/hooks/connection/useSshConnect";
+import { PasswordPromptDialog } from "@renderer/components/connections/PasswordPromptDialog";
 import styles from "./PrimarySidebar.module.scss";
 
 function getSection(pathname: string) {
@@ -26,7 +27,7 @@ export function PrimarySidebar() {
   const { sessions, settings } = useAppStore(
     useShallow((s) => ({ sessions: s.sessions, settings: s.settings })),
   );
-  const { connectSaved, connecting } = useSshConnect();
+  const { connectSaved, connecting, promptHost, submitPromptPassword, cancelPrompt } = useSshConnect();
   const section = getSection(location.pathname);
   const hosts = settings?.hosts ?? [];
 
@@ -165,6 +166,12 @@ export function PrimarySidebar() {
       {section === "connections" && renderConnections()}
       {section === "sessions" && renderSessions()}
       {section === "files" && renderFiles()}
+      <PasswordPromptDialog
+        open={!!promptHost}
+        hostLabel={promptHost?.label ?? ""}
+        onCancel={cancelPrompt}
+        onSubmit={(password) => void submitPromptPassword(password)}
+      />
     </aside>
   );
 }

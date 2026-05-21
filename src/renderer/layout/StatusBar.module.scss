@@ -59,6 +59,41 @@
   }
 }
 
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  padding: 0 0.35rem;
+  height: 16px;
+  border-radius: 4px;
+  text-transform: capitalize;
+
+  &[data-status="connected"] {
+    background: color-mix(in oklab, var(--color-success) 20%, transparent);
+    color: var(--color-success);
+  }
+
+  &[data-status="connecting"],
+  &[data-status="reconnecting"] {
+    background: color-mix(in oklab, var(--color-warning) 20%, transparent);
+    color: var(--color-warning);
+  }
+
+  &[data-status="failed"] {
+    background: color-mix(in oklab, var(--color-destructive) 20%, transparent);
+    color: var(--color-destructive);
+  }
+
+  &[data-status="disconnected"] {
+    background: color-mix(
+      in oklab,
+      var(--color-muted-foreground) 20%,
+      transparent
+    );
+    color: var(--color-muted-foreground);
+  }
+}
+
 .spacer {
   flex: 1;
   min-width: 0.25rem;

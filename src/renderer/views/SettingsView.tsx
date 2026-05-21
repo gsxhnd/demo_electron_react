@@ -66,6 +66,8 @@ export function SettingsView() {
       keyPath: t("settings.keyPath"),
       authPassword: t("settings.authTypePassword"),
       authPrivateKey: t("settings.authTypePrivateKey"),
+      authNone: t("settings.authTypeNone"),
+      authPrompt: t("settings.authTypePrompt"),
       authType: t("settings.authType"),
       addHost: t("settings.addHost"),
       remove: t("settings.remove"),
@@ -73,6 +75,8 @@ export function SettingsView() {
       savedHosts: t("settings.savedHosts"),
       authBadgePassword: t("settings.authBadgePassword"),
       authBadgeKey: t("settings.authBadgeKey"),
+      authBadgeNone: t("settings.authBadgeNone"),
+      authBadgePrompt: t("settings.authBadgePrompt"),
     }),
     [t],
   );
@@ -86,6 +90,8 @@ export function SettingsView() {
       cursorBlock: t("settings.cursorBlock"),
       cursorUnderline: t("settings.cursorUnderline"),
       cursorBar: t("settings.cursorBar"),
+      cursorBlink: t("settings.cursorBlink"),
+      terminalType: t("settings.terminalType"),
       windowsShell: t("settings.windowsShell"),
       save: t("settings.saveTerminal"),
     }),
@@ -191,6 +197,8 @@ export function SettingsView() {
                     cursorStyle={
                       termValues.cursorStyle as "block" | "underline" | "bar"
                     }
+                    cursorBlink={termValues.cursorBlink}
+                    terminalType={termValues.terminalType}
                     windowsShell={
                       termValues.windowsShell as "powershell" | "cmd" | "wsl"
                     }
@@ -199,6 +207,12 @@ export function SettingsView() {
                     onFontFamilyChange={(v) => updateTermField("fontFamily", v)}
                     onCursorStyleChange={(v) =>
                       updateTermField("cursorStyle", v)
+                    }
+                    onCursorBlinkChange={(v) =>
+                      updateTermField("cursorBlink", v)
+                    }
+                    onTerminalTypeChange={(v) =>
+                      updateTermField("terminalType", v)
                     }
                     onWindowsShellChange={(v) =>
                       updateTermField("windowsShell", v)

@@ -35,14 +35,35 @@ interface HostProfilePrivateKey extends HostProfileBase {
   passphrase?: string;
 }
 
+interface HostProfileNone extends HostProfileBase {
+  authType: "none";
+  password?: never;
+  privateKeyPath?: never;
+  passphrase?: never;
+}
+
+interface HostProfilePrompt extends HostProfileBase {
+  authType: "prompt";
+  /** Password is never persisted — entered on each connection attempt */
+  password?: never;
+  privateKeyPath?: never;
+  passphrase?: never;
+}
+
 /** Saved SSH host bookmark (discriminated on `authType`) */
-export type HostProfile = HostProfilePassword | HostProfilePrivateKey;
+export type HostProfile =
+  | HostProfilePassword
+  | HostProfilePrivateKey
+  | HostProfileNone
+  | HostProfilePrompt;
 
 export interface TerminalSettings {
   fontSize: number;
   scrollback: number;
   fontFamily: string;
   cursorStyle: "block" | "underline" | "bar";
+  cursorBlink: boolean;
+  terminalType: string;
   windowsShell: "powershell" | "cmd" | "wsl";
 }
 

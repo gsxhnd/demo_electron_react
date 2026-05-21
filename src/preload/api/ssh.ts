@@ -40,8 +40,11 @@ export const sshApi = {
    * 启动SSH shell会话
    * Start SSH shell session
    */
-  shellStart: (connectionId: string) =>
-    ipcRenderer.invoke(IPC_CHANNELS.SSH_SHELL_START, connectionId),
+  shellStart: (
+    connectionId: string,
+    opts?: { term?: string; cols?: number; rows?: number },
+  ) =>
+    ipcRenderer.invoke(IPC_CHANNELS.SSH_SHELL_START, connectionId, opts),
 
   /**
    * 向SSH shell写入数据
@@ -92,6 +95,19 @@ export const sshApi = {
     ipcRenderer.on(IPC_CHANNELS.SSH_SHELL_EXIT, fn);
     return () => {
       ipcRenderer.removeListener(IPC_CHANNELS.SSH_SHELL_EXIT, fn);
+    };
+  },
+
+  onConnectionClosed: (
+    cb: (payload: { connectionId: string; reason: string }) => void,
+  ) => {
+    const fn = (
+      _: Electron.IpcRendererEvent,
+      payload: { connectionId: string; reason: string },
+    ) => cb(payload);
+    ipcRenderer.on(IPC_CHANNELS.SSH_CONNECTION_CLOSED, fn);
+    return () => {
+      ipcRenderer.removeListener(IPC_CHANNELS.SSH_CONNECTION_CLOSED, fn);
     };
   },
 };

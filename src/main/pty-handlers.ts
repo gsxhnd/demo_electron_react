@@ -132,6 +132,7 @@ export function registerPtyHandlers() {
         cols?: number;
         rows?: number;
         shell?: WindowsShell;
+        term?: string;
       },
     ) => {
       const wc = event.sender;
@@ -147,7 +148,7 @@ export function registerPtyHandlers() {
 
       // 生成PTY进程 | Spawn PTY process
       const proc = pty.spawn(shell, [], {
-        name: "xterm-256color",
+        name: opts?.term ?? "xterm-256color",
         cols: Math.max(2, opts?.cols ?? 80),
         rows: Math.max(2, opts?.rows ?? 24),
         cwd,

@@ -17,6 +17,8 @@ import { useAppStore } from "../../store";
 import { useTranslation } from "react-i18next";
 import { SettingsPanel, settingsPanelStyles as ps } from "./SettingsPanel";
 
+type AuthType = "password" | "privateKey" | "none" | "prompt";
+
 interface HostsSectionProps {
   labels: {
     label: string;
@@ -27,6 +29,8 @@ interface HostsSectionProps {
     keyPath: string;
     authPassword: string;
     authPrivateKey: string;
+    authNone: string;
+    authPrompt: string;
     authType: string;
     addHost: string;
     remove: string;
@@ -34,8 +38,25 @@ interface HostsSectionProps {
     savedHosts: string;
     authBadgePassword: string;
     authBadgeKey: string;
+    authBadgeNone: string;
+    authBadgePrompt: string;
   };
   hosts: HostProfile[];
+}
+
+function resolveBadge(authType: string, labels: HostsSectionProps["labels"]) {
+  switch (authType) {
+    case "password":
+      return labels.authBadgePassword;
+    case "privateKey":
+      return labels.authBadgeKey;
+    case "none":
+      return labels.authBadgeNone;
+    case "prompt":
+      return labels.authBadgePrompt;
+    default:
+      return authType;
+  }
 }
 
 export function HostsSection({ labels, hosts }: HostsSectionProps) {
@@ -50,9 +71,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
   const [newUser, setNewUser] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [newKeyPath, setNewKeyPath] = useState("");
-  const [authType, setAuthType] = useState<"password" | "privateKey">(
-    "password",
-  );
+  const [authType, setAuthType] = useState<AuthType>("password");
 
   const resetForm = () => {
     setNewLabel("");
@@ -142,7 +161,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
               <Select
                 value={authType}
                 onValueChange={(value) =>
-                  value && setAuthType(value as "password" | "privateKey")
+                  value && setAuthType(value as AuthType)
                 }
               >
                 <SelectTrigger id="host-auth" className="w-full">
@@ -156,6 +175,8 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
                     <SelectItem value="privateKey">
                       {labels.authPrivateKey}
                     </SelectItem>
+                    <SelectItem value="none">{labels.authNone}</SelectItem>
+                    <SelectItem value="prompt">{labels.authPrompt}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
@@ -171,7 +192,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
                   onChange={(event) => setNewPassword(event.target.value)}
                 />
               </div>
-            ) : (
+            ) : authType === "privateKey" ? (
               <div className={ps.fieldFull}>
                 <Label htmlFor="host-keypath">{labels.keyPath}</Label>
                 <Input
@@ -181,7 +202,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
                   onChange={(event) => setNewKeyPath(event.target.value)}
                 />
               </div>
-            )}
+            ) : null}
           </div>
           <Button
             type="button"
@@ -204,9 +225,7 @@ export function HostsSection({ labels, hosts }: HostsSectionProps) {
                     <div className={ps.hostLabel}>
                       <span className="truncate">{host.label}</span>
                       <Badge variant="outline" className="shrink-0 text-xs">
-                        {host.authType === "password"
-                          ? labels.authBadgePassword
-                          : labels.authBadgeKey}
+                        {resolveBadge(host.authType, labels)}
                       </Badge>
                     </div>
                     <span className={ps.hostAddress}>

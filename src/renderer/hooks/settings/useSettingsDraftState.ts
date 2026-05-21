@@ -34,6 +34,8 @@ export function useSettingsDraftState() {
       settings?.terminal.fontFamily ??
       'Menlo, Monaco, "Courier New", monospace',
     cursorStyle: settings?.terminal.cursorStyle ?? "block",
+    cursorBlink: settings?.terminal.cursorBlink ?? true,
+    terminalType: settings?.terminal.terminalType ?? "xterm-256color",
     windowsShell: settings?.terminal.windowsShell ?? "powershell",
   });
 
@@ -56,6 +58,8 @@ export function useSettingsDraftState() {
         scrollback: settings.terminal.scrollback,
         fontFamily: settings.terminal.fontFamily,
         cursorStyle: settings.terminal.cursorStyle,
+        cursorBlink: settings.terminal.cursorBlink,
+        terminalType: settings.terminal.terminalType,
         windowsShell: settings.terminal.windowsShell,
       });
       setEdValues({
@@ -105,6 +109,8 @@ export function useSettingsDraftState() {
         scrollback: termValues.scrollback,
         fontFamily: termValues.fontFamily,
         cursorStyle: termValues.cursorStyle as "block" | "underline" | "bar",
+        cursorBlink: termValues.cursorBlink,
+        terminalType: termValues.terminalType,
         windowsShell: termValues.windowsShell as "powershell" | "cmd" | "wsl",
       },
     });

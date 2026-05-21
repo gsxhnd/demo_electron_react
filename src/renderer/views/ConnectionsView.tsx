@@ -6,6 +6,7 @@ import { useAppStore } from "../store";
 import { useShallow } from "zustand/react/shallow";
 import { Button } from "../components/ui/button";
 import { useSshConnect } from "../hooks/connection/useSshConnect";
+import { PasswordPromptDialog } from "../components/connections/PasswordPromptDialog";
 import styles from "./ConnectionsView.module.scss";
 
 export function ConnectionsView() {
@@ -18,7 +19,13 @@ export function ConnectionsView() {
       addToast: s.addToast,
     })),
   );
-  const { connectSaved, connecting } = useSshConnect();
+  const {
+    connectSaved,
+    connecting,
+    promptHost,
+    submitPromptPassword,
+    cancelPrompt,
+  } = useSshConnect();
 
   useEffect(() => {
     void loadSettings();
@@ -94,6 +101,12 @@ export function ConnectionsView() {
           ))}
         </ul>
       )}
+      <PasswordPromptDialog
+        open={!!promptHost}
+        hostLabel={promptHost?.label ?? ""}
+        onCancel={cancelPrompt}
+        onSubmit={(password) => void submitPromptPassword(password)}
+      />
     </motion.div>
   );
 }

@@ -63,6 +63,7 @@ export const api = {
     shellResize: sshApi.shellResize,
     onData: sshApi.onData,
     onShellExit: sshApi.onShellExit,
+    onConnectionClosed: sshApi.onConnectionClosed,
   },
 
   knownHosts: {

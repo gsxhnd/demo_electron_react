@@ -1,6 +1,7 @@
 /**
  * Phase 0 — **Status Bar**：全局就绪状态、会话计数、当前活跃远程主机、协议与 Shell 类型。
  * 右侧提供通知等入口；Inspector 切换位于标题栏。
+ * Phase 1 — 显示活跃会话连接状态（connecting / connected / failed / disconnected）。
  */
 import { useTranslation } from "react-i18next";
 import { Search, Server, Terminal } from "lucide-react";
@@ -14,6 +15,14 @@ import {
   TooltipTrigger,
 } from "@renderer/components/ui/tooltip";
 import styles from "./StatusBar.module.scss";
+
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <span className={styles.statusBadge} data-status={status}>
+      {status}
+    </span>
+  );
+}
 
 export function StatusBar() {
   const { t } = useTranslation();
@@ -63,6 +72,7 @@ export function StatusBar() {
           <span className={styles.badge} data-protocol="ssh">
             SSH
           </span>
+          {active.status ? <StatusBadge status={active.status} /> : null}
         </>
       ) : (
         <span className={styles.item}>{t("workbench.status.ready")}</span>

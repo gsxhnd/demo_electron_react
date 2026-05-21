@@ -40,9 +40,9 @@ export function AddHostDialog() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [keyPath, setKeyPath] = useState("");
-  const [authType, setAuthType] = useState<"password" | "privateKey">(
-    "password",
-  );
+  const [authType, setAuthType] = useState<
+    "password" | "privateKey" | "none" | "prompt"
+  >("password");
   const [submitting, setSubmitting] = useState(false);
 
   const resetForm = () => {
@@ -141,7 +141,10 @@ export function AddHostDialog() {
               <Select
                 value={authType}
                 onValueChange={(value) =>
-                  value && setAuthType(value as "password" | "privateKey")
+                  value &&
+                  setAuthType(
+                    value as "password" | "privateKey" | "none" | "prompt",
+                  )
                 }
               >
                 <SelectTrigger id="ah-auth" className="w-full">
@@ -154,6 +157,12 @@ export function AddHostDialog() {
                     </SelectItem>
                     <SelectItem value="privateKey">
                       {t("settings.authTypePrivateKey")}
+                    </SelectItem>
+                    <SelectItem value="none">
+                      {t("settings.authTypeNone")}
+                    </SelectItem>
+                    <SelectItem value="prompt">
+                      {t("settings.authTypePrompt")}
                     </SelectItem>
                   </SelectGroup>
                 </SelectContent>
@@ -170,7 +179,7 @@ export function AddHostDialog() {
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
-            ) : (
+            ) : authType === "privateKey" ? (
               <div className={ps.fieldFull}>
                 <Label htmlFor="ah-keypath">{t("settings.keyPath")}</Label>
                 <Input
@@ -180,7 +189,7 @@ export function AddHostDialog() {
                   onChange={(e) => setKeyPath(e.target.value)}
                 />
               </div>
-            )}
+            ) : null}
           </div>
           <Button
             type="button"
