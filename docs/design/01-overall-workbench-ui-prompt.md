@@ -16,7 +16,7 @@
 - 左侧 Activity Bar：图标式一级导航，包含 Dashboard、Connections、Sessions、Files、Settings。
 - 左侧 Primary Sidebar：展示当前功能域的资源树、连接列表、分组、过滤器。
 - 中央 Workbench：多 Tab 工作区，承载终端、文件管理、远程编辑、资源监控。
-- 右侧 Inspector：显示连接详情、文件属性、任务日志，可折叠。
+- 右侧 Second Panel：显示连接详情、文件属性、任务日志，可折叠。
 - 底部 Status Bar：显示连接状态、当前协议、传输任务、错误数量、终端 Shell 类型、编码信息。
 
 ## 关键页面
@@ -63,7 +63,7 @@ SSH 会话内的资源监控面板。展示远程服务器 CPU 使用率、内�
 - 所有长任务必须进入任务中心或传输队列，不能只依赖 Toast。
 - 连接失败、认证失败、权限不足必须在对应面板内显示可操作错误。
 - 文件覆盖、删除执行前必须二次确认并展示影响范围。
-- Sidebar、Inspector 和底部队列可折叠。
+- Sidebar、Second Panel 和底部队列可折叠。
 - 支持键盘优先操作：命令面板、快速打开连接、切换 Tab、聚焦终端、打开设置。
 
 ## 输出要求

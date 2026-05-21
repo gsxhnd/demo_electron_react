@@ -48,10 +48,13 @@
 
 项目已具备：
 
-- Electron 三进程结构、React 渲染进程、Zustand 状态管理
-- 设置持久化、主题系统、国际化（中/英）
-- 自定义标题栏、Toast 通知、命令面板、欢迎页
-- 本地终端入口、SSH 连接流程、SFTP 文件浏览基础
-- 远程文本编辑基础（Monaco Editor）
+- Electron 三进程结构、React 渲染进程、Zustand 状态管理（5 个 domain slice）
+- 三栏工作台骨架：`WorkbenchLayout`（`src/renderer/layout/`）含 ActivityBar、PrimarySidebar、SessionTabs、SecondPanel、StatusBar、统一标题栏 — 但标题栏为单一条形而非 AGENTS.md 描述的分栏独立表头
+- 自定义标题栏（macOS traffic-light inset / Win&Linux AppMenubar + 窗口控制按钮）
+- 设置持久化（`userData/config.json` + `.bak` 备份）、主题系统、国际化（中/英）
+- Toast 通知（sonner）、命令面板（cmdk）、Settings 作为 Dialog 模态框
+- HashRouter 路由：Dashboard、Connections、本地终端、Sessions、Files 五个视图
+- 本地终端 PTY（node-pty）、SSH 连接与远程 Shell（ssh2）、SFTP 文件浏览
+- 远程文本编辑（Monaco Editor，经 SFTP 读写）
 
-当前阶段以**工作台 UI 重构**和**终端体验统一**为优先推进方向。
+当前阶段以**标题栏重构为分栏独立表头**和**终端体验统一**为优先推进方向。

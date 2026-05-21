@@ -96,26 +96,39 @@ interface RemoteFileProvider {
 ### Zustand Store Slice 设计
 
 ```typescript
-// 建议按领域拆分 slice，单 Store 导出
+// 按领域拆分 slice，单 Store 导出（src/renderer/store/types.ts）
 interface AppStore {
   // settingsSlice
   settings: AppSettings | null
+  language: Language
+  loadSettings(): Promise<void>
+  updateSettings(partial: Partial<AppSettings>): Promise<void>
 
-  // connectionSlice
-  connections: ConnectionConfig[]
-  recentConnections: string[]
+  // navigationSlice
+  currentView: ViewType
+  previousView: ViewType | null
+  setView(view: ViewType): void
 
   // sessionSlice
-  sessions: Session[]
+  sessions: RemoteSessionMeta[]
   activeSessionId: string | null
+  addSession(meta: RemoteSessionMeta): void
+  removeSession(connectionId: string): void
+  updateSessionStatus(connectionId: string, status: SessionStatus): void
 
-  // transferSlice
-  transferQueue: TransferTask[]
-
-  // toastSlice
+  // notificationSlice
   toasts: Toast[]
+  notifications: AppNotification[]
+  addToast(message: string, kind: ToastKind): void
+
+  // uiSlice
+  primaryPanelOpen: boolean
+  secondPanelOpen: boolean
+  commandPaletteOpen: boolean
+  settingsOpen: boolean
+  togglePrimaryPanel(): void
+  toggleSecondPanel(): void
 }
-```
 
 ### 数据流
 

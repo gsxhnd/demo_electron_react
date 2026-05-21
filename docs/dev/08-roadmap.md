@@ -27,17 +27,24 @@
 
 | 项 | 说明 | 进度 |
 |----|------|------|
-| Activity Bar + Primary Sidebar + Main/Second Panel + Status Bar | 三栏面板骨架、`WorkbenchLayout` | 🚧 |
-| Dashboard / Connections 路由 | 欢迎页能力迁移为仪表盘与连接管理 | 🚧 |
-| `SessionTabs` + 面板容器 | 通用会话 Tab，支持终端等面板类型 | 🚧 |
+| Activity Bar + PrimarySidebar + Panel 三栏 + Status Bar | 三栏 `WorkbenchLayout`（ResizablePanelGroup），位于 `src/renderer/layout/` | ✅ |
+| 统一标题栏 | `WorkbenchTitleBar`：macOS traffic-light inset、Win/Linux AppMenubar + WinControls；**尚未拆分成分栏独立表头**（AGENTS.md 目标：`PrimaryPanelHeader` / `MainHeader` / `SecondPanelHeader`） | 🚧 |
+| Dashboard / Connections 路由 | 欢迎页能力已迁移为仪表盘与连接管理视图 | ✅ |
+| `SessionTabs` + 面板容器 | 通用会话 Tab，支持终端、文件、编辑器等面板类型 | ✅ |
+| SecondPanel | 右侧辅助面板，可折叠 | ✅ |
 | 设置改为 Dialog | 非路由，由 Activity Bar 齿轮打开 | ✅ |
 | 命令面板、主题、i18n | 应用壳能力保持可用 | ✅ |
 
 **验收标准**：
 
-- Activity Bar 可切换 Dashboard、Connections、本地终端、Sessions、Files 等功能域
-- SSH / SFTP / 本地终端在会话工作区可正常打开与切换
-- Second Panel 可折叠，承载属性/传输/监控等辅助视图（具体 Tab 随后续阶段填充）
+- Activity Bar 可切换 Dashboard、Connections、本地终端、Sessions、Files 等功能域 ✅
+- SSH / SFTP / 本地终端在会话工作区可正常打开与切换 ✅
+- SecondPanel 可折叠，承载属性/传输/监控等辅助视图（具体 Tab 随后续阶段填充）🚧
+
+**Phase 0 剩余工作**：
+- 标题栏拆分为分栏独立表头（`components/shell/`：`PrimaryPanelHeader`、`MainHeader`、`SecondPanelHeader`）
+- Win/Linux 窗口控件跟随 SecondPanel 开关在 MainHeader / SecondPanel 间迁移
+- 布局组件从 `src/renderer/layout/` 迁移至 `src/renderer/components/shell/`
 
 ---
 

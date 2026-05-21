@@ -9,7 +9,7 @@ Puck 采用专业工作台结构，支持多协议、多会话、多文件任务
 │                      Title Bar                           │
 ├────┬────────────┬──────────────────────┬────────────────┤
 │    │            │                      │                │
-│ A  │  Primary   │    Workbench Area    │   Inspector    │
+│ A  │  Primary   │    Workbench Area    │ Second Panel   │
 │ c  │  Sidebar   │    (Session Tabs)    │   Panel        │
 │ t  │            │                      │                │
 │ i  │            │                      │                │
@@ -32,7 +32,7 @@ Puck 采用专业工作台结构，支持多协议、多会话、多文件任务
 | Activity Bar | 一级功能域入口（垂直图标导航） |
 | Primary Sidebar | 当前功能域的资源树或连接列表 |
 | Workbench Area | 多 Tab 会话工作区（终端、文件、编辑器等） |
-| Inspector Panel | 属性详情、任务信息、连接状态（可折叠） |
+| Second Panel | 属性详情、任务信息、连接状态（可折叠） |
 | Status Bar | 连接状态、传输速度、当前协议、错误提示 |
 
 ## 5.2 一级导航
@@ -90,14 +90,14 @@ interface SessionTab {
 
 ## 5.6 UI 实施改造顺序
 
-| 阶段 | 改造内容 |
-|------|----------|
-| 1 | 建立 Activity Bar、Primary Sidebar、Workbench、Status Bar 应用骨架 |
-| 2 | 将快速连接和已保存主机迁移到 Connections / Dashboard |
-| 3 | 将会话 Tab 抽象为通用 `SessionTab`，支持终端、文件等类型 |
-| 4 | 重做文件面板为本地/远程双栏，接入传输队列和上下文操作 |
-| 5 | 将 Monaco 编辑器作为工作区面板，而非临时嵌入文件列表 |
-| 6 | 增加资源监控面板、任务中心和 Status Bar 反馈 |
+| 阶段 | 改造内容 | 状态 |
+|------|----------|------|
+| 1 | 建立 Activity Bar、Primary Sidebar、Workbench、Status Bar 应用骨架 | ✅ 已完成（`src/renderer/layout/`） |
+| 2 | 将快速连接和已保存主机迁移到 Connections / Dashboard | ✅ 已完成 |
+| 3 | 将会话 Tab 抽象为通用 `SessionTab`，支持终端、文件等类型 | ✅ 已完成（`SessionTabs` + `SessionView`） |
+| 4 | 重做文件面板为本地/远程双栏，接入传输队列和上下文操作 | 🚧 进行中（`FilesView` 有 SftpTreeView + LocalFilesPane，待双栏布局） |
+| 5 | 将 Monaco 编辑器作为工作区面板，而非临时嵌入文件列表 | 🚧 进行中（`SessionEditorPanel` 已嵌入 SessionView） |
+| 6 | 增加资源监控面板、任务中心和 Status Bar 反馈 | 📋 计划中（Phase 2.5） |
 
 ## 5.7 推荐组件拆分
 
@@ -128,6 +128,6 @@ Puck 是桌面应用，主要优化窗口宽度 1024px 以上的工作台体验�
 
 - Activity Bar 保持可见
 - Sidebar 可折叠
-- Inspector 默认收起
+- Second Panel 默认收起
 - 文件双栏可切换为单栏 + 本地/远程切换器
 - 会话 Tab 支持横向滚动

@@ -17,9 +17,26 @@
 
 ## 开发命令
 
+开发需要四个终端（无单一 `npm run dev` 脚本）：
+
+```bash
+# 终端 1 — 渲染进程热重载
+npm run dev:renderer
+
+# 终端 2 — 主进程 watch 构建
+npm run dev:main
+
+# 终端 3 — preload watch 构建
+npm run dev:preload
+
+# 终端 4（构建稳定后）— 启动 Electron
+npm run electron
+```
+
+生产构建与验证：
+
 ```bash
 npm install          # 安装依赖
-npm run dev          # 开发模式（Vite dev server + Electron 热启动）
 npm run typecheck    # TypeScript 类型检查（覆盖全部进程）
 npm run build        # 生产构建（main → preload → renderer）
 npm run make         # 构建 + Electron Forge 打包
